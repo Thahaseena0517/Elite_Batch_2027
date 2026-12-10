@@ -1,0 +1,790 @@
+14-Aug 4
+some questions opened(already did few)
+Program-27
+Babylonian working on numbers, got a task to do. 
+The task is, given two integers S, and X,
+and S is the sum of (N pow X), where N > 0, 
+0 < S < 1000 and 0< X < =10.
+
+Please help Babylonian to find the number of ways to get S.
+
+Input Format:
+-------------
+Two integers S and X.
+
+Output Format:
+--------------
+Print an integer, the number of ways.
+
+Sample Input-1:
+---------------
+10 2
+
+Sample Output-1:
+----------------
+1
+
+Explanation:
+--------------
+given x=2,
+pow(1,2) + pow(3,2) = 1 + 9 = 10
+
+
+Sample Input-2:
+---------------
+100 2
+
+Sample Output-2:
+----------------
+3
+
+Explanation:
+--------------
+given x=2,
+pow(1,2) + pow(3,2) + pow(4,2) + pow(5,2) + pow(7,2) = 1 + 9 + 16 + 25 + 49 =100
+pow(6,2) + pow(8,2) = 36 + 64 = 100
+pow(10,2) = 100
+
+Sample Input-3:
+---------------
+8 2
+
+Sample Output-3:
+----------------
+0
+
+
+Sample Input-4:
+---------------
+8 3
+
+Sample Output-4:
+----------------
+1
+
+Explanation: pow(2,3) = 8
+
+import java.util.*;
+public class Sol
+{
+    public static void main(String[] args)
+    {
+        Scanner sc=new Scanner(System.in);
+        int a=sc.nextInt();
+        int x=sc.nextInt();
+        System.out.println(helper(1,a,x));
+        //System.out.println(ans);
+    }
+    public static int helper(int index,int a,int x)
+    {
+        if (a==0)
+        {
+            return 1;
+        }
+        if (a<0) return 0;
+        if ((int)Math.pow(index,x)>a) return 0;
+        int abc=helper(index+1,a-(int)Math.pow(index,x),x);
+        int b=helper(index+1,a,x);
+        return abc+b;
+    }
+}
+
+Program-28
+A security system stores an access code as an even-length string s, 
+where each character is a digit from 0 to 9.
+
+You are allowed to perform the following two operations any number 
+of times and in any order:
+	- Odd Position Increment Operation
+		Add integer a to every digit present at odd indices of the code.
+		If the value becomes greater than 9, it wraps around from 0.
+	- Code Rotation Operation
+		Rotate the entire code to the right by b positions.
+
+Your task is to find the smallest possible access code in lexicographical
+order that can be generated using these operations.
+
+Input Format:
+-------------
+Line-1: A string s representing the access code.
+Line-2:  Two space separated integers a and b.
+
+Output Format:
+--------------
+Print a single string.
+
+
+Sample Input-1:
+---------------
+5525
+9
+2
+
+Sample Output-1:
+----------------
+2050
+
+Explanation:
+------------
+One possible sequence of operations: 5525
+→ Rotate by 2 → 2555
+→ Add 9 to odd positions → 2454
+→ Add 9 to odd positions → 2353
+→ Rotate by 2 → 5323
+→ Add 9 to odd positions → 5222
+→ Add 9 to odd positions → 5121
+→ Rotate by 2 → 2151
+→ Add 9 to odd positions → 2050
+Among all obtainable codes, "2050" is the lexicographically smallest.
+
+Sample Input-2:
+---------------
+74
+5
+1
+
+Sample Output-2:
+----------------
+24
+
+Explanation:
+------------
+→ Rotate by 1 → 47
+→ Add 5 to odd positions → 42
+→ Rotate by 1 → 24
+No smaller valid code can be produced.
+
+import java.util.*;
+public class Sol
+{
+    static Set<String> set=new HashSet<>();
+    static String ans=null;
+    public static void main(String[] args)
+    {
+        Scanner sc=new Scanner(System.in);
+        String s=sc.nextLine();
+        int a=sc.nextInt();
+        int b=sc.nextInt();
+        helper(s,a,b);
+        System.out.println(ans);
+    }
+    public static void helper(String s,int a,int b)
+    {
+        if (set.contains(s))
+        {
+            return;
+        }
+        set.add(s);
+        if (ans==null || s.compareTo(ans)<0) ans=s;
+        helper(add(s,a),a,b);
+        helper(rotate(s,b),a,b);
+    }
+    public static String add(String s,int a)
+    {
+        char[] chars=s.toCharArray();
+        for (int i=1;i<s.length();i+=2)
+        {
+            int temp=chars[i]-'0';
+            temp=temp+a;
+            temp=temp%10;
+            chars[i]=(char)(temp+'0');
+        }
+        return new String(chars);
+    }
+    public static String rotate(String s,int b)
+    {
+        int n=s.length();
+        return s.substring(n-b)+s.substring(0,n-b);
+    }
+}
+
+Program-29
+A row contains N people standing one after another. Each person is represented using
+the following values: 0 -> Male, 1 -> Female
+
+You are also given an integer R. You are allowed to replace at most R male candidates
+with female candidates at any positions in the row.
+
+Your task is to determine the maximum possible length of a continuous group of
+female candidates that can be formed after performing these replacements.
+
+Input Format
+------------
+Line 1: Two space-separated integers N and R
+        N represents the number of people in the row.
+        R represents the maximum number of male candidates that can be replaced.
+
+Line 2: N space-separated integers, where each value is either 0 or 1.
+
+Output Format
+-------------
+Print a single integer representing the length of the longest continuous female group.
+
+Constraints
+-----------
+1 <= N <= 10^5
+0 <= R <= N
+
+Each element in the row is either 0 or 1.
+
+Sample Input 1
+--------------
+10 3
+1 0 1 1 1 0 0 0 1 0
+
+Sample Output 1
+---------------
+7
+
+Explanation
+-----------
+By replacing at most 3 male candidates with female candidates, the longest continuous
+female group that can be formed has length 7.
+
+Sample Input 2
+--------------
+14 2
+1 1 1 1 0 0 1 1 1 1 1 0 1 1
+
+Sample Output 2
+---------------
+11
+
+Explanation
+-----------
+By replacing at most 2 male candidates with female candidates, the longest continuous
+female group that can be formed has length 11.
+
+
+
+Program-30
+Mr Toronto working with operators in programming language.
+He is given statement S, which is a valid statement and consist of digits [0-9] 
+and characters '?', ':', 'Y', 'N', where Y indiactes true and N indicates false.
+And the statement conatins only numbers with single digits.
+(>=10 value is not allowed)
+
+The operator '?' works as follows:
+	- if S="Y?1:2" - as Y means true, it will return 1.
+	- if S="N?1:2" - as N means false, it will return 2.
+
+Your task is to help Mr Toronto to execute the statement S and return the result.
+The result must be either a digit [0-9] or "Y" or "N".
+
+Input Format:
+-------------
+A string S, a valid statement.
+
+Output Format:
+--------------
+Print a string, the result of the statement S.
+
+
+Sample Input-1:
+---------------
+Y?N?3:4:2
+
+Sample Output-1:
+----------------
+4
+
+Explanation:
+------------
+Given statement is Y?N?3:4:2 -> Y?(N?3:4):2 
+Y means "true", So you have to execute N?3:4
+N means "false", So the answer is 4.
+
+
+Sample Input-2:
+---------------
+N?Y?N?N:Y:N:Y
+
+Sample Output-2:
+----------------
+Y
+
+Explanation:
+------------
+Given statement is N?Y?N?N:Y:N:Y -> N?(Y?(N?N:Y):N):Y
+N means "false", So the answer is Y.
+
+Program-31
+There are n parking spots and n robots in a straight corridor.
+You are given:
+	spots[i]  -> position of the ith parking spot
+	robots[j] -> position of the jth robot
+
+In one move, a robot can move either one step left or one step right.
+
+Your task is to move every robot to a unique parking spot such that no two 
+robots occupy the same spot. Return the minimum total number of moves required.
+
+Input Format:
+-------------
+Line 1: Integer n
+Line 2: n space-separated integers representing spots
+Line 3: n space-separated integers representing robots
+
+Output Format:
+--------------
+Print the minimum number of moves required.
+
+
+Sample Input-1
+--------------
+3
+3 1 5
+2 7 4
+
+Sample Output-1
+---------------
+4
+
+Explanation
+-----------
+spots  = 3 1 5
+robots = 2 7 4
+Moves: robot at 2 move to spot 1, robot at 4 move to spot 3
+robot at 7 move to spot 5, So, the diff |1 - 2| + |3 - 4| + |5 - 7|
+= 1 + 1 + 2 = 4
+
+Sample Input-2
+--------------
+4
+4 1 5 9
+1 3 2 6
+
+Sample Output-2
+---------------
+7
+
+
+Program-32
+You are given a binary family tree. Each person may have a left child, a right child, 
+both children, or no children.
+
+A person is called a alone node if that person is the only child of their parent.
+The root is never considered a alone node because it has no parent.
+
+The tree is given in level-order format, where -1 represents a missing node.
+Return all alone node values in sorted order.
+
+NOTE: You need to implement only getAloneNodes() in Solution class.
+
+Input Format:
+-------------
+Line 1: Integer N, number of values in the level-order tree representation
+Line 2: N space-separated integers representing the tree
+
+Output Format:
+--------------
+Print the values of all single-path nodes in sorted order.
+If there are no such nodes, print an empty line.
+
+Sample Input-1:
+---------------
+5
+1 2 3 -1 4
+
+Sample Output-1:
+----------------
+4
+
+Explanation: Refer to the Hint
+
+Sample Input-2:
+---------------
+13
+7 1 4 6 -1 5 3 -1 -1 -1 -1 -1 2
+
+Sample Output-2:
+----------------
+2 6
+import java.util.*;
+
+/*
+TREE NODE REFERENCE:
+
+class TreeNode {
+    int val;
+    TreeNode left, right;
+
+    TreeNode(int val) {
+        this.val = val;
+    }
+}
+*/
+
+class Solution {
+
+    public List<Integer> getAloneNodes(TreeNode root) {
+        // implement this method 
+    }
+}
+
+
+Program-21
+Bruce is the energy administrator in a city.
+He has set up N solar panels throughout the city which generate varying amounts of energy.
+The energy output of N solar panels is given in an integer array X.
+
+The power output of a single solar panel in a day can be calculated by 
+multiplying the energy output of a solar panel with its corresponding index.
+
+Bruce can reposition a solar panel by placing it either before or after another 
+solar panel, but he can perform this repositioning only once as it is 
+expensive to reinstall a solar panel.
+
+Your task is to help Bruce find and return an integer value representing 
+the maximum total power that the solar panels can produce in a day.
+
+Note
+Assume 1-based indexing.
+The energy output of a solar panel can be either negative or positive.
+
+Input Specification
+input1: An integer value N, representing the number of solar panels.
+input2: An integer array X, representing the energy output of N solar panels.
+
+Output Specification
+Return an integer value representing the maximum total power
+that the solar panels can produce in a day.
+
+Example 1
+Input
+input1: 5
+input2:  8 1 6 3 4
+Output
+78
+
+Explanation
+Originally, the energy output array is:
+{8,1,6,3,4}
+The total power produced is:
+(1*8) + (2*1) + (3*6) + (4*3) + (5*4)
+= 8 + 2 + 18 + 12 + 20
+= 60
+
+To maximize the total power production, Bruce can reposition the first 
+solar panel 8 after the last solar panel 4.
+The new arrangement becomes:
+{1,6,3,4,8}
+
+The total power produced is:
+(1*1) + (2*6) + (3*3) + (4*4) + (5*8)
+= 1 + 12 + 9 + 16 + 40
+= 78
+
+No other orientation of the solar panels can exceed this total power production.
+Hence,78
+will be returned as the output.
+
+Example 2
+Input
+input1: 4
+input2: 3 5 -9 10
+Output
+52
+
+Explanation
+Originally, the energy output array is:
+{3,5,-9,10}
+The total power produced is:
+(1*3) + (2*5) + (3*-9) + (4*10)
+= 3 + 10 - 27 + 40
+= 26
+
+To maximize the total power production, Bruce can reposition the 
+second last solar panel -9 before the first solar panel 3.
+
+The new arrangement becomes:
+{-9,3,5,10}
+
+The total power produced is:
+(1*-9) + (2*3) + (3*5) + (4*10)
+= -9 + 6 + 15 + 40
+= 52
+
+No other orientation of the solar panels can exceed this total power production.
+Hence,52 
+will be returned as the output.
+
+
+Program-22
+Professor Ethan is studying a collection of ancient number scrolls.
+
+One scroll contains a decimal number N. To understand how different civilizations 
+might have represented this number, Ethan wants to rewrite it using every possible 
+numeral system from base 2 to base 36.
+
+Each numeral system follows these rules:
+-A base B system contains exactly B symbols.
+-Symbols start from 0 and continue up to B − 1.
+-For bases larger than 10, letters are used:
+A = 10
+B = 11
+C = 12
+...
+Z = 35
+
+After generating all valid representations of the number, 
+Ethan wants to select the representation that appears first in dictionary order.
+
+Your task is to help Ethan determine that representation.
+
+Input Format:
+A single integer: N, representing a decimal number.
+
+Output Format:
+Print the lexicographically smallest representation of N 
+obtained by converting it into every base from 2 through 36.
+
+Sample Input-1:
+---------------
+5
+Sample Output-1:
+----------------
+10
+
+Explanation:
+The given number is: 5₁₀
+Conversions:
+5₁₀ = 101₂
+(1 × 2²) + (0 × 2¹) + (1 × 2⁰)
+= 4 + 0 + 1
+= 5
+
+5₁₀ = 12₃
+(1 × 3¹) + (2 × 3⁰)
+= 3 + 2
+= 5
+
+5₁₀ = 11₄
+(1 × 4¹) + (1 × 4⁰)
+= 4 + 1
+= 5
+
+5₁₀ = 10₅
+(1 × 5¹) + (0 × 5⁰)
+= 5 + 0
+= 5
+
+Representations obtained of 5 in different bases:
+Base 2  -> 101
+Base 3  -> 12
+Base 4  -> 11
+Base 5  -> 10
+
+Comparing lexicographically: 10 < 11 < 12 < 101
+Hence the answer is: 10
+
+
+Sample Input-2:
+---------------
+50
+
+Sample Output-2:
+----------------
+101
+
+Explanation:
+One representation is:
+50(decimal) = 101(base 7)
+
+because:
+1 × 7² + 0 × 7¹ + 1 × 7⁰
+= 49 + 0 + 1
+= 50
+
+After comparing all representations generated from bases 2 through 36, 
+the lexicographically smallest representation is: 101
+
+Program-18
+Mr. Crazy Robert is in a Mall, There are N stalls which are interconnected.
+i.e., you can visit a stall-'i',if you visit stall-'i-1' only.
+
+Mr. Robert can start at stall-0 and visit stall-1, stall-2,...,so on.
+
+He is given an array of integers amount[], he need to pay amount[i] to visit 
+stall-'i'. And also he is given a coupon worth amount C INR. 
+Mr. Crazy Robert can use the coupon atmost once, to pay atmost an amount C INR.
+
+Now, Mr. Crazy Robert task is to visit all the stalls in the mall. He must have 
+atleast an amount 1$ with him all the time.
+
+Your task is to find the minimum amount that Crazy Robert need to visit 
+all the stalls in the Mall.
+
+
+Input Format:
+-------------
+Line-1: Two space separated integers, N and C.
+Line-2: N comma separated integers, 
+
+Output Format:
+--------------
+Print an integer, the minimum amount.
+
+
+
+Sample Input-1:
+---------------
+6 4
+1,5,10,8,6,4
+
+Sample Output-1:
+----------------
+31
+
+Explanation:
+------------
+One optimal way to visit all the stalls is to start with an amount 31 INR:
+At stall-1, pay 1 INR. He has 31 - 1 = 30 INR left.
+At stall-2, pay 5 INR. He has 30 - 5 = 25 INR left.
+At stall-3, pay 10 INR. He has 25 - 10 = 15 INR left.
+At stall-4, pay 8 INR. He has 15 - 8 = 7 INR left.
+At stall-5, pay 6 INR. He uses coupon worth 4 and pay 4 INR.
+            So, 7 + 4 - 6 = 5 INR left.
+At stall-6, pay 4 INR. He has 5 - 4 = 1 INR left.
+So, the minimum amount is 31 INR he need to start with.
+
+
+Sample Input-2:
+---------------
+6 12
+7,7,9,6,2,6
+
+Sample Output-2:
+----------------
+29
+
+
+Sample Input-2:
+---------------
+6 0
+7,7,9,6,2,6
+
+Sample Output-2:
+----------------
+38
+
+Program-19
+For the given a list of integers, Your task to is find out, the length of the 
+longest subsequence that is a toggle sequence.
+
+A subsequence is obtained by deleting some elements (possibly zero) from the 
+original sequence, leaving the remaining elements in their original order.
+
+Toggle Sequence means, the difference between the consecutive numbers
+are alternate positive and negative.
+
+For Example:
+Given list of integers = 1 3 2 5 4 
+the consecutive differences are [ 2, -1, 3, -1], 
+the differences are alternate +ve and -ve.
+So, complete list is a toggle sequence.
+
+If the list of integers = 1 3 2 4 5,
+the consecutive differences are [ 2, -1, 2, 1], not alternate +ve and -ve.
+Not a toggle sequence.
+
+Note: A sequence with fewer than two elements is a toggle sequence.
+
+Input Format:
+-------------
+Space separated Integers, List
+
+Output Format:
+--------------
+Print the length of the longest toggle sequence
+
+
+Sample Input-1:
+---------------
+1 7 4 9 2 5
+
+Sample Output-1:
+----------------
+6
+
+Explanation:
+------------
+Given list of integers = 1 7 4 9 2 5
+the consecutive differences are [ 6, -3, 5, -7, 3], 
+the differences are alternate +ve and -ve.
+So, complete list is a toggle sequence.
+
+Sample Input-2:
+---------------
+1 5 4 3 7 9 10
+
+Sample Output-2:
+----------------
+4
+
+Explanation:
+------------
+Given list of integers = 1 5 4 3 7 9 10
+There are several subsequences that achieve this length.
+One is [1 5 4 7] with differences (4, -1, 3).
+
+
+Program-20
+Hulk and Thor become best friends now. 
+Hulk lives in the P-th house while Thor lives in the N-th house. 
+Hulk has decided to meet Thor every day. After going for many days, 
+he notices that there are few streets such that he passes every time 
+he goes to meet Thor, no matter which path he takes.
+
+You have been given a grid of N houses in the form of undirected graph. 
+Houses are numbered from 1 to N.
+For each I-th query, you have been given P (Hulk's house). 
+You have to say how many streets are there which he encounters in every path 
+he takes to go from P to N. If there is no such street, print "-1".
+Also, note P can be equal to N.
+
+Input Format:
+-------------
+Line-1: Two space separated integers N and M, Number of houses, number of streets.
+Next M lines: contain two space-separated integers u and v, 
+		denoting a street between house-u and house-v.
+Next line: contains an integer P.
+
+Output Format:
+--------------
+Print an integer, number of streets in that path.
+
+
+Sample Input-1:
+---------------
+4 3
+1 2
+1 3
+2 4
+1
+
+Sample Output-1:
+----------------
+2
+
+Explanation:
+------------
+There is only one path 1->2->4. so answer = 2
+
+
+Sample Input-2:
+---------------
+4 3
+1 2
+1 3
+2 4
+4
+
+Sample Output-2:
+----------------
+-1
+
+Explanation:
+------------
+There is no path as they both live in the same house 4.
+So answer = -1.

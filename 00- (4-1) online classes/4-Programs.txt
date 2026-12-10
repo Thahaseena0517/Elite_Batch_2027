@@ -1,0 +1,217 @@
+18/6/26
+
+
+You are working in a genetics laboratory where you are tasked with correcting 
+DNA sequences. Each DNA strand is represented as a sequence of characters 'A', 
+'C', 'G', and 'T'.
+Sometimes, due to mutations or errors during sequencing, the DNA strand 
+(originalDNA) must be modified to match a targetDNA sequence exactly.
+
+You can perform the following mutation operations:
+- Insert a nucleotide (A, C, G, or T) into the DNA strand.
+- Delete a nucleotide from the DNA strand.
+- Replace a nucleotide with another one.
+
+Each operation counts as one step.
+
+Your task is to find the minimum number of mutation operations needed to 
+transform the originalDNA into the targetDNA.
+
+Input format:
+-------------
+2 space seperated strings, originalDNA, targetDNA
+
+Output format:
+--------------
+An integer, the minimum number of mutation operations
+
+
+Example 1:
+-----------
+Input:
+ACGT AGT
+
+Output:
+1
+
+Explanation:
+Delete 'C': "ACGT" → "AGT"
+Only 1 mutation is needed.
+
+Example 2:
+----------
+Input:
+GATTAC GCATGCU
+
+Output:
+4
+
+Explanation:
+- Replace 'A' with 'C': "GATTAC" → "GCTTAC"
+- Replace 'T' with 'A': "GCTTAC" → "GCATAC"
+- Replace 'A' with 'G': "GCATAC" → "GCATGC"
+- Insert 'U' at the end: "GCATGC" → "GCATGCU"
+
+Thus, 4 mutations are needed.
+import java.util.*;
+class Sol{
+    static int rec(String curr,String tar,int i,int j){
+        if(i<0) return j+1;
+        if(j<0) return i+1;
+        if(curr.charAt(i)==tar.charAt(j)) return rec(curr,tar,i-1,j-1);
+        int insert = rec(curr, tar, i, j - 1);
+        int delete = rec(curr, tar, i - 1, j);
+        int replace = rec(curr, tar, i - 1, j - 1);
+
+        return 1 + Math.min(insert, Math.min(delete, replace));
+    }
+    static int dp(String curr,String tar,int n1,int n2){
+        int[][] dp=new int[n1+1][n2+1];
+        for(int i=0;i<n1;i++){
+            dp[i][0]=i;
+        }
+        for(int j=0;j<n2;j++){
+            dp[0][j]=j;
+        }
+        for(int i=1;i<n1+1;i++){
+            for(int j=1;j<n2+1;j++){
+                if(curr.charAt(i-1)==tar.charAt(j-1)){
+                    dp[i][j]=dp[i-1][j-1];
+                }
+                else{
+                    dp[i][j]=1+Math.min(Math.min(dp[i-1][j-1],dp[i][j-1]),dp[i-1][j]);
+                }
+            }
+        }
+        return dp[n1][n2];
+    }
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        String str=sc.nextLine();
+        String curr=str.split(" ")[0];
+        String tar=str.split(" ")[1];
+        // System.out.println(rec(curr,tar,curr.length()-1,tar.length()-1));
+        System.out.println(dp(curr,tar,curr.length(),tar.length()));
+    }
+}
+
+
+program 2
+A group of researchers is analyzing satellite imagery of agricultural fields, 
+represented by a grid of land sections. Each section is marked either as 
+fertile (1) or infertile (0). To efficiently plan crop planting, the researchers
+need to identify the largest rectangular area consisting exclusively of fertile 
+land sections.
+
+Given a binary grid representing the land (1 for fertile and 0 for infertile), 
+your task is to compute the area of the largest rectangle consisting entirely 
+of fertile land sections.
+
+Input Format:
+-------------
+Line-1: Two integers rows(r) and columns(c) of grid.
+Next r lines: c space separated integers, each row of the grid.
+
+Output Format:
+--------------
+Print an integer, area of the largest rectangle consisting entirely of 
+fertile land sections.
+
+Example:
+--------
+input=
+4 5
+1 0 1 0 0
+1 0 1 1 1
+1 1 1 1 1
+1 0 0 1 0
+
+output=
+6
+import java.util.*;
+class Sol{
+    static int large(int[][ ] mat,int r,int c){
+        int[] height=new int[c];
+        int maxi1=0;
+        for(int i=0;i<r;i++){
+            for(int j=0;j<c;j++){
+                if(mat[i][j]==1){
+                    height[j]++;
+                }
+                else{
+                    height[j]=0;
+                }
+            }
+            maxi1=Math.max(maxi1,large1(height,c));
+            
+        }
+        return maxi1;
+    }
+    static int large1(int[] height,int n){
+        int[] nsl=new int[n];
+        int[] nsr=new int[n];
+        Stack<Integer> s=new Stack<>();
+        for(int i=0;i<n;i++){
+            while(!s.isEmpty() && height[s.peek()]>=height[i]){
+                s.pop();
+            }
+            nsl[i]=s.isEmpty()?-1:s.peek();
+            s.push(i);
+        }
+        s.clear();
+        for(int i=n-1;i>=0;i--){
+            while(!s.isEmpty() && height[s.peek()]>=height[i]){
+                s.pop();
+            }
+            nsr[i]=s.isEmpty()?n:s.peek();
+            s.push(i);
+        }
+        int m=0;
+        for(int i=0;i<n;i++){
+            int w=nsr[i]-nsl[i]-1;
+            int area=height[i]*w;
+            m=Math.max(m,area);
+        }
+        return m;
+    }
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int r=sc.nextInt();
+        int c=sc.nextInt();
+        int[][] mat=new int[r][c];
+        for(int i=0;i<r;i++){
+            for(int j=0;j<c;j++){
+                mat[i][j]=sc.nextInt();
+            }
+        }
+        System.out.println(large(mat,r,c));
+        
+    }
+}
+
+
+program 3
+import java.util.*;
+class Sol{
+    static void rec( ArrayList<Integer> li, int num,int n,int d,int len,int prev){
+        if(len==n){
+            li.add(num);
+            return;
+        }
+        for(int i=0;i<=9;i++){
+            if(Math.abs(prev-i)==d){
+                rec(li,num*10+i,n,d,len+1,i);
+            }
+        }
+    }
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int d=sc.nextInt();
+        ArrayList<Integer> li=new ArrayList<>();
+        for(int i=1;i<=9;i++){
+            rec(li,i,n,d,1,i);
+        }
+        System.out.println(li);
+    }
+}

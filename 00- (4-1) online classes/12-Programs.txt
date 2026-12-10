@@ -1,0 +1,328 @@
+24/06/26
+
+1
+
+A row of street lamps is placed along a road. Some lamps are already glowing (1) 
+and some are not glowing (0). A non-glowing lamp can be connected by wire to a 
+nearby glowing lamp. Once it glows, it can also pass electricity to other lamps.
+
+Find the minimum total wire length required to make all lamps glow.
+
+Input Format
+------------
+Line 1: Integer N
+Line 2: N space-separated integers representing lamp states
+Line 3: N space-separated integers representing lamp positions
+
+Output Format
+-------------
+Print the minimum total wire length.
+
+Sample Input-1:
+---------------
+3
+1 0 0
+1 5 6
+
+Sample Output-1:
+----------------
+5
+
+Explanation:
+------------
+Lamp 2 connects to lamp 1: 5 - 1 = 4
+Lamp 3 connects to lamp 2: 6 - 5 = 1
+Total = 5
+
+
+Sample Input-2:
+---------------
+5
+0 0 1 0 1
+2 4 7 10 15
+
+Sample Output-2:
+----------------
+8
+
+Explanation:
+------------
+Left side lamps need 7 - 2 = 5 wire.
+Between glowing lamps at 7 and 15, lamp at 10 connects using 3 wire.
+Total = 5 + 3 = 8
+
+
+Sample Input-3:
+---------------
+4
+1 1 1 1
+3 6 9 12
+
+Sample Output-3:
+----------------
+0
+
+Explanation:
+------------
+All lamps are already glowing.
+
+
+Sample Input-4:
+---------------
+4
+1 0 0 1
+1 4 5 10
+
+Sample Output-4:
+----------------
+4
+
+Explanation:
+------------
+Lamp-2 connected to Lamp-1: 3-length
+Lamp-3 connected to lamp:2: 1-length
+
+
+
+Sample Input-5:
+---------------
+5
+1 0 0 0 1
+7 9 12 20 21
+
+Sample Output-5:
+----------------
+6
+
+Explanation:
+------------
+Lamp-2 connected to Lamp-1: 2-length
+Lamp-3 connected to lamp:2: 3-length
+Lamp-4 connected to lamp-5: 1 -length
+
+
+2
+A magic scroll contains patterns written inside brackets. Each pattern is 
+followed by a number inside brackets. The pattern must be repeated that many 
+times. Nested patterns must be expanded from inside to outside.
+
+Input Format:
+-------------
+Line 1: String S
+
+Output Format:
+--------------
+Print the expanded string.
+
+Sample Input-1:
+---------------
+(ab)(3)(cd)(2)
+
+Sample Output-1:
+----------------
+abababcdcd
+
+
+Sample Input-2:
+---------------
+(ab(c)(3)(d)(2))(2)
+
+Sample Output-2:
+----------------
+abcccddabcccdd
+
+
+Sample Input-3:
+---------------
+(x(y)(2))(3)
+
+Sample Output-3:
+----------------
+xyyxyyxyy
+
+3
+You are given an ancient text and a list of words. A word is valid if it can 
+be formed by deleting some characters from the ancient text without changing 
+the order of remaining characters.
+
+Print all valid words in lexicographical order.
+
+Input Format:
+-------------
+Line 1: String text
+Line 2: Integer N
+Line 3: N space-separated dictionary words
+
+Output Format:
+--------------
+Print valid words separated by spaces.
+If no word is valid, print NA.
+
+Sample Input-1:
+---------------
+rocksock
+4
+cksok rocs roky sockro
+
+Sample Output-1:
+----------------
+cksok rocs
+
+
+Sample Input-2:
+---------------
+programming
+5
+gin prg ram ping prom
+
+Sample Output-2:
+----------------
+gin ping prg prom ram
+
+
+Sample Input-3:
+---------------
+abc
+3
+abcd acb ba
+
+Sample Output-3:
+----------------
+NA
+
+
+4
+A chef prepares identical recipe kits. Each kit needs ingredients in a fixed 
+ratio. The chef has limited quantities of each ingredient.
+
+Find the maximum number of complete kits possible and print the total quantity 
+of ingredients used.
+
+Input Format:
+-------------
+Line 1: Integer N
+Line 2: N space-separated integers representing required ratio
+Line 3: N space-separated integers representing available quantities
+
+Output Format:
+--------------
+Print total quantity used modulo 1000000007.
+
+Sample Input-1:
+---------------
+3
+2 3 1
+10 9 4
+
+Sample Output-1:
+----------------
+18
+
+Explanation:
+------------
+Maximum kits = min(10/2, 9/3, 4/1) = 3
+Used = 2*3 + 3*3 + 1*3 = 18
+
+Sample Input-2:
+---------------
+4
+1 2 3 4
+5 10 12 20
+
+Sample Output-2:
+----------------
+40
+
+Explanation:
+------------
+Maximum kits = min(5, 5, 4, 5) = 4
+Used = 1*4 + 2*4 + 3*4 + 4*4 = 40
+
+Sample Input-3:
+-------------
+2
+5 10
+20 25
+
+Sample Output-3:
+----------------
+30
+
+Explanation:
+------------
+Maximum kits = min(20/5, 25/10) = 2
+Used = 5*2 + 10*2 = 30
+
+5
+A warehouse has N security gates in a row. Each gate is either open 1 or closed 0.
+Every night, the status of each gate changes based on its two neighboring gates:
+    - If both neighboring gates were the same on the previous night, 
+      the current gate becomes 0.
+    - If both neighboring gates were different, the current gate becomes 1.
+
+The first and last gates have only one neighbor. The missing neighbor is always 
+considered 0.
+
+Find the status of all gates after M days.
+
+Input Format:
+-------------
+Line 1: Integer N, number of gates
+Line 2: N space-separated integers representing current gate states
+Line 3: Integer M, number of days
+
+Output Format:
+--------------
+Print N space-separated integers representing the final gate states.
+
+Sample Input-1:
+---------------
+8
+1 1 1 0 1 1 1 1
+2
+
+Sample Output-1:
+----------------
+0 0 0 0 0 1 1 0
+
+Explanation:
+------------
+After day 1: 1 0 1 0 1 0 0 1
+After day 2: 0 0 0 0 0 1 1 0
+
+Sample Input-2:
+---------------
+8
+0 1 0 1 1 0 0 1
+1
+
+Sample Output-2:
+----------------
+1 0 0 1 1 1 1 0
+
+Explanation:
+------------
+Each gate checks its left and right neighbor.
+Same neighbors produce 0, different neighbors produce 1.
+
+
+Sample Input-3:
+---------------
+8
+1 0 0 0 0 1 0 0
+3
+
+Sample Output-3:
+----------------
+0 1 0 1 0 0 1 0
+
+
+Sample Input-4:
+---------------
+5
+1 1 0 1 0
+2
+
+Sample Output-4:
+---------------
+1 0 0 0 1

@@ -1,0 +1,285 @@
+12-Aug 4
+Program-139
+Few people are playing Dart Game, where dartboard is square in shape with size,
+100*100, bottom left corner is [0,0] and top right corner is [99,99].
+
+The game is played as follows:
+There are two operations in this game,
+ 1- Once the player throws the dart, we will record the hit position as [x,y] 
+    in a list.
+ 2- We will select one check point, and checks the number of ways to choose 
+    three points from the recorded list, such that the three points and 
+    the check point form a square with positive area
+
+NOTE: A edges of the square are all the same length and are either parallel 
+      or perpendicular to the left border and bottom border of the board.
+
+Your task is to implement the following:
+
+create a class "CountSquares", and the methods in it are,
+    public void record(int[] hit) : record the dart position on the board.
+    public int count(int[] check) : return the number of sqaures possible.
+
+
+Input Format:
+-------------
+Line-1: Space separated integers, Operations[], only 1's and 2's.
+        1 indiactes record the position, 2 indicates count the squares.
+Line-2: Comma separated positions, each postions is two space separated
+        integers, Dart position or Check point.
+
+Output Format:
+--------------
+Print the space separated integers, count of squares for each Operation-2.
+
+
+Sample Input-1:
+---------------
+1 1 1 2 2 1 2
+3 10,11 2,3 2,11 10,14 8,11 2,11 10
+
+Sample Output-1:
+----------------
+1 0 2
+
+Explanation: 
+------------
+Look at the hint for understanding.
+
+Program-140
+Sharath is playing a game where there are N levels. Initially at Level-1. 
+Inorder to win the game he has to reach Nth level.
+
+According to the game rules, in one step :
+    - He can complete one level at a time (OR)
+    - He can jump from current level 'L' to 'L*2' level, by losing 1 diamond.  
+
+The game has N levels an Sharath is given D diamonds.
+Find the least number of steps required to finish the game by Sharath.
+And print the number of steps.
+
+Input Format:
+-------------
+Two space separated integers, N and D
+
+Output Format:
+--------------
+Print an integer result.
+
+
+Sample Input-1:
+---------------
+7 1
+
+Sample Output-1:
+----------------
+4
+
+Explanation: 
+------------
+Sharath is at level-1, 
+Step-1: He can complete level-1 and move to level-2
+Step-2: He can complete level-2 and move to level-3
+Step-3: He can use the diamond and jump to level-(3*2) => level-6
+Step-4: He can complete level-6 and move to level-7, He wins the game.
+
+
+Sample Input-2:
+---------------
+23 3
+
+Sample Output-2:
+----------------
+7
+
+//mine
+import java.util.*;
+class Sol{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        int d=sc.nextInt();
+        if(d==0){
+            System.out.println(n-1);
+            return;
+        }
+        int steps=0;
+        int s=0;
+        while(n>1){
+             if(d==0){
+                steps+=(n-1);
+                break;
+            }
+            if(n%2!=0){
+                steps++;
+                n--;
+            }
+            else{
+                n/=2;
+                d--;
+                steps++;
+            }
+           
+        }
+        System.out.println(steps);
+    }
+}
+
+
+Program-141
+Mr Gnanesh is working with words. He has given a list of words. 
+Each word in the list contains only two lowercase letters [a-z].
+
+He wants to create biggest word BW, by concatenating words from the list, which 
+is a palindrome too. He is allowed to use each word from the list atmost once.
+
+Return the length of the biggest word can be formed using the list.
+If it is impossible to create such word, return 0.
+
+Input Format:
+-------------
+Space separated strings, words[], two letter words.
+
+Output Format:
+--------------
+Print an integer result.
+
+
+Sample Input-1:
+---------------
+ab ba dd
+
+Sample Output-1:
+----------------
+6
+
+Explanation: 
+------------
+The biggest word is, ab,dd,ba => abddba, which is a palindrome.
+
+
+Sample Input-2:
+---------------
+pq rs sr mk km pq
+
+Sample Output-2:
+----------------
+8
+
+Explanation: 
+------------
+The biggest word is, rs,sr,mk,km => rsmkkmsr or mkrssrkm..etc, 
+which is a palindrome.
+
+
+Sample Input-3:
+---------------
+aa bb cc
+
+Sample Output-3:
+----------------
+2
+
+//mine
+import java.util.*;
+class Sol{
+    static boolean check(String rev, List<String> li,boolean[] v,int curr){
+        for(int i=0;i<li.size();i++){
+            if(i!=curr && !v[i] && li.get(i).equals(rev)){
+                v[i]=true;
+                return true;
+            }
+        }
+        return false;
+    }
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        String[] strs=sc.nextLine().split(" ");
+        List<String> li=new ArrayList<>();
+        for(String s:strs){
+            li.add(s);
+        }
+        int n=strs.length;
+        boolean[] v=new boolean[strs.length];
+        // int mir=false;
+        // int nomir=0;
+        int maxSize=0;
+        for(int i=0;i<n;i++){
+            if(v[i]) continue;
+            String s1=li.get(i);
+            String rev=new StringBuilder(s1).reverse().toString();
+            if(check(rev,li,v,i)){
+                maxSize+=2*(s1.length());
+                v[i]=true;
+            }
+            
+            
+        }
+        for(int i=0;i<n;i++){
+            if(!v[i]){
+                String s1=li.get(i);
+                String rev=new StringBuilder(s1).reverse().toString();
+                if(s1.equals(rev)) {
+                    maxSize+=s1.length();
+                    break;
+                }
+            }
+        }
+        System.out.println(maxSize);
+        
+    }
+}
+
+
+Program-142
+There are numerous possible combinations of HTML colour codes, and each one is 
+given a specific identification number. Each codes[i] in the list, codes[], 
+is an HTML colour code that was chosen by the web designer. The list may 
+contain duplicate codes.
+
+The web designer's customer made the decision to eliminate P number of 
+consecutive codes from the list. However, the web designer wants to preserve as 
+many distinctive colour codes as he can. Find out how many unique colour codes 
+the web designer can preserve, and print the count of unique color codes.
+
+
+Input Format:
+-------------
+Line-1: Comma separated integers, codes[], HTML color codes
+Line-2: An integer P.
+
+Output Format:
+--------------
+Print an integer result.
+
+
+Sample Input-1:
+---------------
+2,3,2,6,3,3,7,1
+4
+
+Sample Output-1:
+----------------
+4
+
+Explanation: 
+------------
+The unique color codes he can preserve are, [2,3,7,1]
+by removing [2,6,3,3].
+
+
+Sample Input-2:
+---------------
+1,2,1,2,3,3,2,1,2,1
+6
+
+Sample Output-2:
+----------------
+2
+
+Explanation: 
+------------
+The unique color codes he can preserve are, [2,1,2,1] or [1,2,1,2]
+by removing 6 contiguous codes.
+
+

@@ -1,0 +1,599 @@
+sql after exam
+/* Write a MySQL query to find stocks whose symbol contains only uppercase letters 
+and has length between 3 and 5.
+
+
+TABLES:
+-------
+stocks(
+	stock_id, symbol, company_name, sector, exchange_name 
+)
+stock_prices (
+    price_id, stock_id, trading_date, open_price,
+    close_price, high_price, low_price, volume
+)
+
+Sample Output:
+--------------
++----------+--------+---------------------------+---------+---------------+
+| stock_id | symbol | company_name              | sector  | exchange_name |
++----------+--------+---------------------------+---------+---------------+
+|        1 | TCS    | Tata Consultancy Services | IT      | NSE           |
+|        9 | ITC    | ITC Limited               | FMCG    | NSE           |
++----------+--------+---------------------------+---------+---------------+
+
+*/
+
+USE stocks;
+select stock_id,symbol,company_name,sector,exchange_name
+from stocks
+where symbol regexp '^[A-Z]{3,5}$';
+
+
+/* Write a MySQl query to find the highest-priced stock in each sector.
+
+
+TABLES:
+-------
+stocks(
+	stock_id, symbol, company_name, sector, exchange_name 
+)
+stock_prices (
+    price_id, stock_id, trading_date, open_price,
+    close_price, high_price, low_price, volume
+)
+
+
+Sample Output:
+--------------
++----------+----------------+-------------+
+| symbol   | sector         | close_price |
++----------+----------------+-------------+
+| TCS      | IT             |     3865.20 |
+| MARUTI   | Automobile     |    12520.75 |
++----------+----------------+-------------+
+
+
+*/
+
+USE stocks;
+select s.symbol, s.sector, p.close_price
+from stocks s
+join stock_prices p
+on s.stock_id=p.stock_id
+group by sector
+having p.close_price=(select max(close_price) from stock_price);
+
+/* Write a MySQl query to find companies whose closing price is higher than 
+the average closing price of companies listed on the same exchange.
+
+
+TABLES:
+-------
+stocks(
+	stock_id, symbol, company_name, sector, exchange_name 
+)
+stock_prices (
+    price_id, stock_id, trading_date, open_price,
+    close_price, high_price, low_price, volume
+)
+
+
+Sample Output:
+--------------
++---------------------------+-------------+
+| company_name              | close_price |
++---------------------------+-------------+
+| Tata Consultancy Services |     3865.20 |
+| Maruti Suzuki India       |    12520.75 |
++---------------------------+-------------+
+
+
+
+*/
+
+USE stocks;
+
+
+6.7.26
+
+1
+/*
+The IPL management wants to analyze the batting performance of each team.
+
+Write an SQL query to display the following information for every team:
+
+Team Name
+Total Number of Players in the team
+Total Runs scored by all players belonging to that team
+
+Display only those teams whose players have collectively scored more than 150 
+runs.
+
+
+==================
+Requirements::
+=================
+Use the Teams, Players, and Match_Performance tables.
+Join all three tables using appropriate JOIN conditions.
+Count each player only once.
+
+Calculate the total runs scored by all players in each team.
+
+Display only teams whose total runs are greater than 150.
+
+Sort the output by total_runs in descending order.
+
+
+=============
+DB DETAILS
+============
+DB Name:ipl_db
+Columns::
+Teams (team_id, team_name, city, coach, titles_won)
+Players (player_id, player_name, country, role, age, team_id)
+Match_Performance (performance_id, match_no, player_id, runs, wickets, catches,
+strike_rate)
+
+==============
+SAMPLE OUTPUT
+==============
+team_name	     total_players	    total_runs
+---------        -------------      ----------
+Gujarat Titans   	3               	181
+Rajasthan Royals	3               	168
+-----more if any
+
+*/
+
+
+use ipl_db;
+
+-- Write your query below
+
+
+2
+/*
+
+The IPL analytics team wants an overall statistical summary of player 
+performances.
+
+Write an SQL query to calculate the following statistics from the 
+Match_Performance table.
+
+============
+Requirements
+============
+Calculate the total runs scored.
+Calculate the average runs scored.
+Find the highest runs scored in a single match.
+Find the lowest runs scored in a single match.
+Calculate the total wickets taken.
+Calculate the average strike rate.
+Return exactly one row.
+
+=============
+DB DETAILS
+============
+DB Name:ipl_db
+Columns::
+Teams (team_id, team_name, city, coach, titles_won)
+Players (player_id, player_name, country, role, age, team_id)
+Match_Performance (performance_id, match_no, player_id, runs, wickets, catches,
+strike_rate)
+
+==============
+SAMPLE OUTPUT
+==============
+total_runs	average_runs	highest_runs	lowest_runs	total_wickets	average_strike_rate
+1111	     11.0000	     111             	1	        11	            111.0000
+
+
+*/
+
+
+use ipl_db;
+
+-- Write your query below
+
+
+3
+/*
+The IPL selection committee wants to identify players who have performed better
+than the average player in the tournament.
+
+Write an SQL query to display the names of players whose total runs scored 
+across all matches are greater than the average total runs scored by all players.
+
+============
+Requirements
+============
+Use the Players and Match_Performance tables.
+Calculate the total runs scored by each player using SUM().
+Use a Subquery to calculate the average total runs scored by all players.
+Display only those players whose total runs are greater than the calculated average.
+
+Do not use a CTE.
+
+Do not use Window Functions.
+
+Sort the output by total_runs in descending order.
+
+=============
+DB DETAILS
+============
+DB Name:ipl_db
+Columns::
+Teams (team_id, team_name, city, coach, titles_won)
+Players (player_id, player_name, country, role, age, team_id)
+Match_Performance (performance_id, match_no, player_id, runs, wickets, catches,
+strike_rate)
+
+==============
+SAMPLE OUTPUT
+==============
+player_name 	total_runs
+-----------     --------- 
+Shubman Gill	   103
+Virat Kohli	       97
+----more if any
+
+*/
+
+use ipl_db;
+
+-- Write your query below
+
+
+4
+/*
+The IPL analytics team wants to identify players who have consistently 
+outperformed their teammates.
+
+Each record in the Match_Performance table represents a player's performance in
+a single match. A player may have multiple records because they can play 
+multiple matches.
+
+Write an SQL query to display the names of players whose total runs scored 
+across all matches are greater than the average total runs scored by players 
+belonging to the same team.
+
+For each player:
+
+Calculate the total runs scored across all matches.
+
+Calculate the average total runs scored by all players in the same team.
+
+Display only those players whose total runs are strictly greater than their 
+team's average total runs.
+
+The solution must use a Correlated Subquery.
+
+============
+Requirements
+============
+Use the Players, Teams, and Match_Performance tables.
+
+Calculate the total runs scored by each player using SUM().
+
+Compare each player's total runs with the average total runs of players from the
+same team.
+
+The comparison must be implemented using a Correlated Subquery.
+
+Do not use a CTE.
+
+Do not use Window Functions.
+
+Sort the result by:
+
+team_name in ascending order.
+
+total_runs in descending order.
+
+=============
+DB DETAILS
+============
+DB Name:ipl_db
+Columns::
+Teams (team_id, team_name, city, coach, titles_won)
+Players (player_id, player_name, country, role, age, team_id)
+Match_Performance (performance_id, match_no, player_id, runs, wickets, catches,
+strike_rate)
+
+==============
+SAMPLE OUTPUT
+==============
+player_name	      team_name  	       total_runs
+-----------       ---------            ----------
+Ruturaj Gaikwad	  Chennai Super Kings	75
+KL Rahul	      Delhi Capitals	    82
+---more if any
+
+*/
+
+use ipl_db;
+
+-- Write your query below
+
+
+5
+/*
+The IPL analytics team wants to identify high-performing batsmen.
+
+Write an SQL query using a Common Table Expression (CTE) to calculate the total 
+runs scored by each player across all matches.
+
+Display only those players whose total runs are greater than 100.
+
+============
+Requirements
+============
+Use the Players, Teams, and Match_Performance tables.
+Create a CTE that calculates the total runs scored by every player.
+Retrieve the player name, team name, and total runs from the CTE.
+Display only players whose total runs exceed 100.
+The solution must use a Common Table Expression (CTE).
+Do not use a Subquery or Window Function to solve this problem.
+Sort the output by total_runs in descending order.
+
+=============
+DB DETAILS
+============
+DB Name:ipl_db
+Columns::
+Teams (team_id, team_name, city, coach, titles_won)
+Players (player_id, player_name, country, role, age, team_id)
+Match_Performance (performance_id, match_no, player_id, runs, wickets, catches,
+strike_rate)
+
+==============
+SAMPLE OUTPUT
+==============
+player_name	     team_name	    total_runs
+-----------      -----------    ----------
+abc         	  xyz	           111
+
+
+*/
+
+use ipl_db;
+
+-- Write your query below
+
+
+
+7.7.26
+1
+/*The IPL management wants to evaluate the bowling performance of every 
+  franchise.
+
+Each record in the Match_Performance table represents the performance of a 
+player in a single match. A player may participate in multiple matches, 
+resulting in multiple records.
+
+Write an SQL query to display the following information for every IPL team:
+
+Team Name
+Total Number of Players in the team
+Total Wickets taken by all players belonging to that team
+Display only those teams whose players have collectively taken more than 5 
+wickets.
+
+=============
+Requirements
+=============
+Use the Teams, Players, and Match_Performance tables.
+Join all three tables using appropriate JOIN conditions.
+Count each player only once.
+Calculate the total wickets taken by each team's players.
+Display only teams whose total wickets are greater than 5.
+Do not use a CTE.
+Do not use Window Functions.
+Sort the result by:
+total_wickets in descending order.
+team_name in ascending order.
+
+=============
+DB DETAILS
+============
+DB Name:ipl_db
+Columns::
+Teams (team_id, team_name, city, coach, titles_won)
+Players (player_id, player_name, country, role, age, team_id)
+Match_Performance (performance_id, match_no, player_id, runs, wickets, catches,
+strike_rate)
+
+===============
+SAMPLE OUTPUT
+==============
+team_name	total_players	total_wickets
+abc         	1                6
+*/
+
+use ipl_db;
+
+-- Write your query below
+
+2
+/*
+The IPL management wants to evaluate the fielding performance of every franchise
+based on catches taken by its players.
+
+Write an SQL query to display the following information for every team:
+Team Name
+Total Catches
+Average Number of Catches per Match Performance
+Only display teams whose players have taken at least 2 catches in total.
+
+============
+Requirements
+============
+Use the Teams, Players, and Match_Performance tables.
+Join all three tables.
+Calculate the total catches and average catches for each team.
+Display only teams whose total catches are at least 2.
+Do not use Subqueries.
+Do not use CTEs.
+Sort by:
+total_catches descending.
+team_name ascending.
+
+
+=============
+DB DETAILS
+============
+DB Name:ipl_db
+Columns::
+Teams (team_id, team_name, city, coach, titles_won)
+Players (player_id, player_name, country, role, age, team_id)
+Match_Performance (performance_id, match_no, player_id, runs, wickets, catches,
+strike_rate)
+
+===============
+SAMPLE OUTPUT
+==============
+team_name	total_catches	average_catches
+---------   -------------   ---------------
+Kolkata Knight Riders	4	1.3333
+Lucknow Super Giants	3	1.0000
+---more if any
+*/
+
+use ipl_db;
+
+-- Write your query below
+
+3
+/*
+The IPL statistics department wants a summary of the batting performances 
+recorded during the tournament.
+
+Write an SQL query to calculate the following:
+Total Runs
+Average Runs
+Highest Runs scored in a match
+Lowest Runs scored in a match
+Total Number of Match Performances
+Return exactly one row.
+
+============
+Requirements
+============
+Use only the Match_Performance table.
+Use Aggregate Functions.
+Do not use GROUP BY.
+Return exactly one row.
+
+
+=============
+DB DETAILS
+============
+DB Name:ipl_db
+Columns::
+Teams (team_id, team_name, city, coach, titles_won)
+Players (player_id, player_name, country, role, age, team_id)
+Match_Performance (performance_id, match_no, player_id, runs, wickets, catches,
+strike_rate)
+
+===============
+SAMPLE OUTPUT
+==============
+team_name	total_catches	average_catches
+---------   -------------   ---------------
+Kolkata Knight Riders	4	1.3333
+Lucknow Super Giants	3	1.0000
+---more if any
+*/
+
+use ipl_db;
+
+-- Write your query below
+
+4
+/*
+The IPL selection committee wants to identify players who performed better than
+the tournament average.
+
+Write an SQL query to display the names of players whose runs scored in a match 
+are greater than the average runs scored across all match performances.
+
+============
+Requirements
+============
+Use the Players and Match_Performance tables.
+Use a Subquery to calculate the average runs.
+Do not use a CTE.
+Do not use Window Functions.
+Sort by:
+runs descending.
+player_name ascending.
+
+=============
+DB DETAILS
+============
+DB Name:ipl_db
+Columns::
+Teams (team_id, team_name, city, coach, titles_won)
+Players (player_id, player_name, country, role, age, team_id)
+Match_Performance (performance_id, match_no, player_id, runs, wickets, catches,
+strike_rate)
+
+===============
+SAMPLE OUTPUT
+==============
+player_name	      runs
+-----------       ----
+Shubman Gill	   103
+Virat Kohli	        97
+Yashasvi Jaiswal	94
+Nicholas Pooran	    88
+---more if any
+*/
+
+use ipl_db;
+
+-- Write your query below
+
+
+5
+/*
+The IPL coaching staff wants to identify aggressive batsmen.
+Write an SQL query to display the names of players whose strike rate is greater 
+than the average strike rate recorded in the tournament.
+Display the player name, team name and strike rate.
+
+============
+Requirements
+============
+Use the Players, Teams, and Match_Performance tables.
+Use a Subquery to calculate the average strike rate.
+Do not use CTEs.
+Do not use Window Functions.
+Sort by:
+strike_rate descending.
+player_name ascending
+
+=============
+DB DETAILS
+============
+DB Name:ipl_db
+Columns::
+Teams (team_id, team_name, city, coach, titles_won)
+Players (player_id, player_name, country, role, age, team_id)
+Match_Performance (performance_id, match_no, player_id, runs, wickets, catches,
+strike_rate)
+
+===============
+SAMPLE OUTPUT
+==============
+player_name     	team_name	              strike_rate
+-----------         -----------               ------------
+Shubman Gill	   Gujarat Titans	            190.00
+Virat Kohli	      Royal Challengers Bengaluru	183.00
+---more if any
+*/
+
+use ipl_db;
+
+-- Write your query below

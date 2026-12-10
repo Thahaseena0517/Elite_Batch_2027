@@ -1,0 +1,86 @@
+17/6/26
+
+Bruce is the energy administrator in a city.
+He has set up N solar panels throughout the city which generate varying amounts of energy.
+The energy output of N solar panels is given in an integer array X.
+
+The power output of a single solar panel in a day can be calculated by 
+multiplying the energy output of a solar panel with its corresponding index.
+
+Bruce can reposition a solar panel by placing it either before or after another 
+solar panel, but he can perform this repositioning only once as it is 
+expensive to reinstall a solar panel.
+
+Your task is to help Bruce find and return an integer value representing 
+the maximum total power that the solar panels can produce in a day.
+
+Note
+Assume 1-based indexing.
+The energy output of a solar panel can be either negative or positive.
+
+Input Specification
+input1: An integer value N, representing the number of solar panels.
+input2: An integer array X, representing the energy output of N solar panels.
+
+Output Specification
+Return an integer value representing the maximum total power
+that the solar panels can produce in a day.
+
+Example 1
+Input
+input1: 5
+input2:  8 1 6 3 4
+Output
+78
+
+Explanation
+Originally, the energy output array is:
+{8,1,6,3,4}
+The total power produced is:
+(1*8) + (2*1) + (3*6) + (4*3) + (5*4)
+= 8 + 2 + 18 + 12 + 20
+= 60
+
+To maximize the total power production, Bruce can reposition the first 
+solar panel 8 after the last solar panel 4.
+The new arrangement becomes:
+{1,6,3,4,8}
+
+The total power produced is:
+(1*1) + (2*6) + (3*3) + (4*4) + (5*8)
+= 1 + 12 + 9 + 16 + 40
+= 78
+
+No other orientation of the solar panels can exceed this total power production.
+Hence,78
+will be returned as the output.
+
+Example 2
+Input
+input1: 4
+input2: 3 5 -9 10
+Output
+52
+
+Explanation
+Originally, the energy output array is:
+{3,5,-9,10}
+The total power produced is:
+(1*3) + (2*5) + (3*-9) + (4*10)
+= 3 + 10 - 27 + 40
+= 26
+
+To maximize the total power production, Bruce can reposition the 
+second last solar panel -9 before the first solar panel 3.
+
+The new arrangement becomes:
+{-9,3,5,10}
+
+The total power produced is:
+(1*-9) + (2*3) + (3*5) + (4*10)
+= -9 + 6 + 15 + 40
+= 52
+
+No other orientation of the solar panels can exceed this total power production.
+Hence,52 
+will be returned as the output.

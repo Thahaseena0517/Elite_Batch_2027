@@ -1,0 +1,92 @@
+9/6/26
+
+Program-1
+Somesh is given a task to you on Strings.
+You have given a string S ([a-z]), and an integer array Arr[]
+Now your task is to modify 'S' in such way:
+replace the 'i+1' characters in the string, with next i-th character 
+in alphabetic order(cyclic).
+
+For example, if S="art", Arr[]=[2,3,5] is 3, 
+i=0, modify('a') = 'c' , S="crt".
+i=1, modify('c') = 'f', modify('r') = 'u', S="fut".
+i=2, modify('f') = 'k', modify('u') = 'z', modify('t') = 'y', S="kzy"
+Finally modified string is kzy. 
+
+Note: if arr[i]=3 modify('z') ='c'
+
+Return the final modified string after all such modifications to S are applied.
+
+Input Format:
+-------------
+Line-1 -> A String S, length of S is L
+Line-2 -> L space separated integers.
+
+Output Format:
+--------------
+Print modifed String.
+
+
+Sample Input-1:
+---------------
+adbp
+1 2 3 4
+
+Sample Output-1:
+----------------
+kmit
+
+s=input().strip()
+arr=list(map(int,input().split()))
+chars=list(s)
+for i in range(len(chars)):
+    s=arr[i]%26
+    for j in range(i+1):
+        chars[j]=chr((ord(chars[j])-ord('a')+s)%26+ord('a'))
+print(''.join(chars))
+
+
+Program 2
+In Hyderabad after a long pandemic gap, the Telangana Youth festival Is 
+Organized at HITEX. In HITEX, there are a lot of programs planned. During 
+the festival in order to maintain the rules of Pandemic, they put a 
+constraint that one person can only attend any one of the programs in 
+one day according to planned days.
+
+Now it’s your aim to implement the "Solution" class in such a way that 
+you need to return the maximum number of programs you can attend according 
+to given constraints.
+
+Explanation:
+You have a list of programs ‘p’ and days ’d’, where you can attend only 
+one program on one day. Programs [p] = [first day, last day], 
+p is the program's first day and the last day.
+
+
+Input Format:
+-------------
+Line-1: An integer N, number of programs.
+Line-2: N comma separated pairs, each pair(f_day, l_day) is separated by space.
+
+Output Format:
+--------------
+An integer, the maximum number of programs you can attend.
+
+
+Sample Input-1:
+---------------
+4
+1 2,2 4,2 3,2 2
+
+Sample Output-1:
+----------------
+4
+
+Sample Input-2:
+---------------
+6
+1 5,2 3,2 4,2 2,3 4,3 5
+
+Sample Output-2:
+----------------
+5

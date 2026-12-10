@@ -1,0 +1,201 @@
+Day 44 Programs
+Motu and Patlu are playing a game, Samosa eating challenge.
+Given N Samosas. Motu will start the game always. 
+
+Game Rules are as follows,
+Each time, the player eats K samosas.
+where K is, 0 < K < N.
+and N should be perfectly divisible by K.
+
+The player who cannot eat any more samosas, lose the game.
+Print 'true' if Motu wins the game, otherwise 'false'.
+
+Input Format:
+-------------
+An integer N, number of Samosas.
+
+Output Format:
+--------------
+Print a boolean value.
+
+Sample Input-1:
+---------------
+3
+
+Sample Output-1:
+----------------
+false
+
+Explanation: Motu eats 1 samosa, Patlu eats 1 samosa, and Motu cannot eat any samosa.
+
+Sample Input-2:
+---------------
+2
+
+Sample Output-2:
+----------------
+true
+
+Explanation: Motu eats 1 samosa, and Patlu cannot eat any samosa.
+import java.util.*;
+
+class Sol{
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        int n=sc.nextInt();
+        boolean motu=true;
+        for(int i=1;i<=n;i++){
+            if(i%2==0){
+                motu=true;
+            }
+            else motu=false;
+        }
+        System.out.println(motu);
+    }
+}
+
+
+Imagine you’re decoding a secret message that outlines the hierarchical structure 
+of a covert spy network. The message is a string composed of numbers and parentheses. 
+Here’s how the code works:
+
+- The string always starts with an agent’s identification number, this is the 
+  leader of the network.
+- After the leader’s ID, there can be zero, one, or two segments enclosed in 
+  parentheses. Each segment represents the complete structure of one subordinate 
+  network.
+- If two subordinate networks are present, the one enclosed in the first (leftmost) 
+  pair of parentheses represents the left branch, and the second (rightmost) 
+  represents the right branch.
+
+Your mission is to reconstruct the entire spy network hierarchy based on this 
+coded message.
+
+Example 1:
+Input: 4(2(3)(1))(6(5))
+Output: [4, 2, 6, 3, 1, 5]
+
+Spy network:
+        4
+       / \
+      2   6
+     / \  /
+    3   1 5
+
+Explanation:
+Agent 4 is the leader.
+Agent 2 (with its own subordinates 3 and 1) is the left branch.
+Agent 6 (with subordinate 5) is the right branch.
+
+Example 2:
+Input: 4(2(3)(-1))(6(5)(7))
+Output: [4, 2, 6, 3, -1, 5, 7]
+
+Spy network:
+         4
+       /   \
+      2     6
+     / \    / \
+    3   -1 5   7
+
+Explanation:
+Agent 4 leads the network.
+Agent 2 with subordinates 3 and 1 forms the left branch.
+Agent 6 with subordinates 5 and 7 forms the right branch.
+
+You are designing an autonomous surveillance drone that operates 
+over an infinite 2D grid representing terrain coordinates.
+
+The drone starts at position (0, 0).
+
+In a single step, the drone can move in an L-shaped pattern. From 
+a position (p, q), it can move to any of the following positions:
+(p − 2, q − 1), (p − 2, q + 1), (p + 2, q − 1), (p + 2, q + 1)
+(p − 1, q + 2), (p + 1, q + 2), (p − 1, q − 2), (p + 1, q − 2)
+
+Given two integers m and n, representing the target position (m, n), determine:
+The minimum number of steps required for the drone to reach the target 
+from (0, 0).
+
+
+Input Format:
+-----------------
+Two space separated integers, m and n, position.
+
+Output Format:
+------------------
+Print an integer, minimum number of steps to reach (m,n).
+
+
+Sample Input-1:
+---------------
+2 4
+
+Sample Output-1:
+----------------
+2
+
+Explanation:
+-------------
+Initially, you are at (0,0) position, you can reach (2,4) as follows:
+(0,0) -> (1, 2) -> (2, 4) 
+
+
+Sample Input-2:
+---------------
+4 7
+
+Sample Output-2:
+----------------
+5
+
+Explanation:
+------------
+Initially, you are at (0,0) position, you can reach (4,7) as follows:
+(0,0) -> (1, 2) -> (2, 4) -> (1, 6) -> (3, 5) -> (4, 7)
+
+
+import java.util.*;
+class Sol{
+    // static int min=Integer.MAX_VALUE;
+    public static void main(String[] args){
+        Scanner sc=new Scanner(System.in);
+        String[] strs=sc.nextLine().split(" ");
+        int a=Integer.parseInt(strs[0]);
+        int b=Integer.parseInt(strs[1]);
+        
+        Set<String> visited=new HashSet<>();
+        // bfs(0,0,a,b,visited);
+        // boolean[][] visited=new boolean[a][b];
+        // check(0,0,0,visited);
+        System.out.println(bfs(0,0,a,b,visited));
+    }
+    static int bfs(int i,int j,int d1,int d2,Set<String> visited){
+        Queue<int[]> q=new LinkedList<>();
+        q.add(new int[]{i,j});
+        visited.add(i+" "+j);
+        int steps=1;
+        int[][] adj={{2,1},{2,-1},{-2,1},{-2,-1},{1,2},{1,-2},{-1,-2},{-1,2}};
+        while(!q.isEmpty()){
+            int size=q.size();
+            for(int k=0;k<size;k++){
+                int[] curr=q.poll();
+                for(int[] neigh:adj){
+                    int ii=curr[0]+neigh[0];
+                    int jj=curr[1]+neigh[1];
+                    if(ii==d1 && jj==d2){
+                        return steps;
+                    }
+                    String v1=ii+" "+jj;
+                    if(!visited.contains(v1)){
+                        q.add(new int[]{ii,jj});
+                        visited.add(v1);
+                    }
+                }
+            }
+            steps++;
+        }
+        return -1;
+    }
+    
+} 

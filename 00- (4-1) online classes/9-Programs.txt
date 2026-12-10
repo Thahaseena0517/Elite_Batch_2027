@@ -1,0 +1,86 @@
+03/07/26
+
+Prabhath is working on words.  He used to take out every letter that was repeated 
+in the word. 
+A word W is given to Prabhath. His objective is to eliminate every duplicate 
+letter from W such that the resultant word R contains every unique letter from W
+and did not contain any duplicate letters. 
+And R should be at the top of the dictionary order.
+
+NOTE:
+-----
+He is not allowed to shuffle the relative order of the letters of the word W to
+create the word R.
+
+Input Format:
+-------------
+A String, the word W.
+
+Output Format:
+--------------
+Print a String, resultant word R.
+
+
+Sample Input-1:
+---------------
+cbadccb
+
+Sample Output-1:
+----------------
+adcb
+
+
+Sample Input-2:
+---------------
+silicosis
+
+Sample Output-2:
+----------------
+ilcos
+
+
+A merchant has two types of idols, gold and silver.
+He has arranged the idols in the form of m*n grid, 
+	- the gold idols are represented as 1's 
+	- the silver idols are represented as 0's.
+
+Your task is to find the longest consecutive arrangement of gold idols, 
+The arrangement can be either horizontal, vertical, diagonal or 
+antidiagonal, but not the combination of these.
+
+
+Input Format:
+-------------
+Line-1: Two space separated integers m and n, grid size.
+Next m lines : n space separated integers, arrangement of idols.
+
+Output Format:
+--------------
+Print an integer, longest arranement of gold idols.
+
+
+Sample Input:
+-------------
+4 5
+1 0 1 1 1
+0 1 0 1 0
+1 0 1 0 1
+1 1 0 1 1
+
+Sample Output:
+--------------
+4
+
+
+Sample Input:
+-------------
+5 7
+1 1 1 1 0 1 0
+0 1 1 1 0 0 0
+0 1 1 1 0 1 1
+1 1 0 0 1 1 1
+1 0 0 0 0 1 1
+
+Sample Output:
+--------------
+5

@@ -1,0 +1,225 @@
+What is the amortized complexity of inserting n elements one by one into a dynamic array that doubles its capacity whenever it becomes full?
+A. O(log n)
+B. O(n)
+C. O(1)
+D. O(n log n)
+ANSWER: C
+
+An AVL tree currently has height h. Insertion of a new node causes imbalance at node X. Which rotation restores balance if the insertion occurred in the left subtree of X's right child?
+A. LL
+B. RR
+C. LR
+D. RL
+ANSWER: D
+
+Suppose a Min Heap contains 2 5 6 8 9 10 15. After deleting the minimum element, which element becomes the new root after heapify?
+A. 5
+B. 6
+C. 8
+D. 9
+ANSWER: A
+
+Which algorithm correctly finds the shortest path when graph edges may be negative but negative cycles do not exist?
+A. BFS
+B. Dijkstra
+C. Bellman-Ford
+D. Floyd Warshall
+ANSWER: C
+
+The recurrence dp[i] = min(dp[i-1], dp[i-2]) + cost[i] represents which algorithmic technique?
+A. Greedy
+B. Dynamic Programming
+C. Divide and Conquer
+D. Backtracking
+ANSWER: B
+
+Given Employee(empId, name, dept, salary), which approach is most efficient for finding employees earning more than their department average?
+A. WHERE salary > (SELECT AVG(salary) FROM Employee)
+B. JOIN (SELECT dept, AVG(salary) FROM Employee GROUP BY dept)
+C. WHERE salary > ANY(...)
+D. HAVING salary > AVG(salary)
+ANSWER: B
+
+Consider the query SELECT * FROM Orders WHERE YEAR(orderDate)=2025;. Why is this query slower?
+A. YEAR() disables index usage.
+B. YEAR() changes datatype.
+C. YEAR() creates duplicates.
+D. YEAR() performs sorting.
+ANSWER: A
+
+Which transaction isolation level prevents dirty reads and non-repeatable reads but still allows phantom reads?
+A. Read Uncommitted
+B. Read Committed
+C. Repeatable Read
+D. Serializable
+ANSWER: C
+
+Which index is most appropriate for the query WHERE email='abc@gmail.com'?
+A. Clustered
+B. B-tree
+C. Hash Index
+D. Bitmap
+ANSWER: C
+
+Which window function returns ranking without gaps?
+A. RANK()
+B. ROW_NUMBER()
+C. DENSE_RANK()
+D. NTILE()
+ANSWER: C
+
+What is the output of the following Python code?
+x=[1,2,3]
+y=x
+x+=[4]
+print(y)
+A. [1,2,3]
+B. [4]
+C. [1,2,3,4]
+D. Error
+ANSWER: C
+
+What is the output of the following Python code?
+a=(1,2,[3])
+a[2].append(4)
+print(a)
+A. Error
+B. (1,2,[3])
+C. (1,2,[3,4])
+D. None
+ANSWER: C
+
+What is the output of print(bool("False"))?
+A. False
+B. True
+C. Error
+D. None
+ANSWER: B
+
+What is the output of the following Python code?
+nums=[1,2,3]
+print(nums*2)
+A. [2,4,6]
+B. [1,2,3,1,2,3]
+C. Error
+D. [1,1,2,2,3,3]
+ANSWER: B
+
+What is the average time complexity of dictionary lookup in Python?
+A. O(log n)
+B. O(n)
+C. O(1)
+D. O(n log n)
+ANSWER: C
+
+A deadlock can occur only if which condition is satisfied?
+A. Mutual Exclusion exists.
+B. Hold and Wait exists.
+C. Circular Wait exists.
+D. All four Coffman conditions hold.
+ANSWER: D
+
+Which CPU scheduling algorithm may cause starvation?
+A. FCFS
+B. Round Robin
+C. Priority Scheduling
+D. FIFO
+ANSWER: C
+
+Which page replacement algorithm suffers from Belady's Anomaly?
+A. FIFO
+B. LRU
+C. Optimal
+D. LFU
+ANSWER: A
+
+What happens after fork() returns 0?
+A. Parent executes.
+B. Child executes.
+C. Kernel exits.
+D. Process terminates.
+ANSWER: B
+
+Which synchronization primitive guarantees mutual exclusion using atomic hardware instructions?
+A. Semaphore
+B. Monitor
+C. Spinlock
+D. Mutex
+ANSWER: D
+
+A train travels at 60 km/h for half the distance and 90 km/h for the remaining half. What is the average speed?
+A. 75 km/h
+B. 72 km/h
+C. 74 km/h
+D. 78 km/h
+ANSWER: B
+
+If A:B = 3:4 and B:C = 8:9, what is A:C?
+A. 2:3
+B. 6:9
+C. 24:36
+D. 12:18
+ANSWER: A
+
+If every coder is logical and some logical people are gamers, which statement is definitely true?
+A. Some coders are gamers.
+B. No gamers are coders.
+C. All coders are logical.
+D. All logical people are coders.
+ANSWER: C
+
+A clock gains 5 minutes every hour. After 24 actual hours, what time will it show?
+A. 24 hours
+B. 25 hours
+C. 26 hours
+D. 27 hours
+ANSWER: C
+
+Three switches control one bulb in another room. You may enter the room only once. Which strategy identifies the correct switch?
+A. Impossible
+B. Turn one switch on.
+C. Heat-and-touch strategy.
+D. Random trial.
+ANSWER: C
+
+What is the output of the following C# code?
+string s="hello";
+s.Replace("h","H");
+Console.WriteLine(s);
+A. Hello
+B. hello
+C. Error
+D. Null
+ANSWER: B
+
+Which C# collection provides average O(1) lookup while preserving insertion order?
+A. List
+B. Dictionary
+C. OrderedDictionary
+D. Queue
+ANSWER: C
+
+What is the output of the following C# code?
+var nums=new List<int>{1,2,3};
+var q=nums.Where(x=>x>1);
+nums.Add(4);
+Console.WriteLine(q.Count());
+A. 2
+B. 3
+C. 4
+D. Exception
+ANSWER: B
+
+Which C# keyword prevents further inheritance?
+A. sealed
+B. abstract
+C. virtual
+D. readonly
+ANSWER: A
+
+Which statement about Task in .NET is correct?
+A. Every Task creates a new thread.
+B. Tasks are always synchronous.
+C. Tasks are scheduled by the Task Scheduler.
+D. Tasks cannot return values.
+ANSWER: C

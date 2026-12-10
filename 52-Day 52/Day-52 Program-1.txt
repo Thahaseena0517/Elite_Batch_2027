@@ -1,0 +1,149 @@
+Day-52 Program-1
+
+Vihan is given a number N and He wants to check whether N is a converse number
+or not. The binary form of number N is said to be converse number, if it obeys 
+the following property: "every pair of adjacent digits are different". 
+
+Your task is to help Vihan to find N is a converse number or not.
+If yes, print 'true', otherwise print 'false'.
+
+Input Format:
+-------------
+An integer N, the positive number.
+
+Output Format:
+--------------
+Print a boolean result.
+
+Sample Input-1:
+---------------
+85
+
+Sample Output-1:
+----------------
+true
+
+Explanation:
+------------
+Binary Rep of 85 is 1010101 
+
+
+Sample Input-2:
+---------------
+87
+
+Sample Output-2:
+----------------
+false
+
+Explanation:
+------------
+Binary Rep of 87 is 1010111
+def check(s):
+    for i in range(0,len(s)-1):
+      if(s[i]==s[i+1]):
+        return False
+    return True
+
+a=int(input())
+s=""
+while a>0 :
+    s=str(a%2)+s
+    a=a//2
+print(check(s))
+
+
+
+.net
+You are building an Order Processing System where multiple services (Email, SMS, Logging) 
+must be notified when an order is processed.
+
+To achieve loose coupling, you must use Delegates and Events.
+
+Requirements:
+-------------
+1. Input
+Take input from user:
+OrderId (integer)
+Amount (decimal)
+
+2. Core Functionality
+Create an Order class
+Create an OrderProcessor:
+Define a delegate
+Define an event
+Process order and trigger event
+
+3. Services
+Create at least 3 services:
+    EmailService
+    SMSService
+    LoggingService
+
+Each service must:
+Subscribe to the event
+Perform its own action
+
+Edge Case Requirements (MANDATORY)
+-----------------------------------
+Your implementation must handle:
+A. Invalid Input
+Non-numeric values should not crash the program
+
+Expected output:
+Invalid input! Please enter numeric values.
+
+B. Invalid Amount
+Amount <= 0 -> reject order
+
+Expected output:
+Invalid Order Amount. Must be greater than 0.
+
+C. Very Large Amount
+If amount > 1,000,000,000, reject with message
+
+Expected output:
+Amount too large. Requires manual approval.
+
+D. Duplicate Orders
+Same OrderId should not be processed twice
+
+Expected output:
+Order <OrderId> is already processed. Skipping duplicate.
+
+E. No Subscribers
+System should not crash if no services are attached
+
+Expected output:
+Processing Order <OrderId>...
+Order processed successfully
+
+
+F. Valid Order
+Amount > 0
+Amount ≤ 1,000,000,000
+OrderId not processed before
+
+Expected output:
+Processing Order <OrderId>...
+Order processed successfully
+Email sent for Order <OrderId>
+SMS sent for Order <OrderId>
+Order <OrderId> logged
+
+
+Bonus (Optional but High Weightage)
+Add two events:
+OrderSuccess
+OrderFailed.
+
+Sample Output:
+---------------
+Enter Order ID: 101
+Enter Amount: 2500
+Processing Order 101...
+Order processed successfully
+Email sent
+SMS sent
+Order logged
+

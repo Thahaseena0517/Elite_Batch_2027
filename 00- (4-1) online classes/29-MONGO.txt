@@ -1,0 +1,257 @@
+MongoQuery-1
+
+/* Write a query to Show Bill Amount Along With Patient Name
+
+Sample Output:
+--------------
+[                                                                               
+  {                                                                             
+    totalAmount: 5500,                                                          
+    patientName: 'Rahul Sharma'                                                 
+  },                                                                            
+  ......//more documents if any                                                                         
+] 
+
+*/
+printjson(
+db.bills.aggregate([
+  {
+    $lookup: {
+      from: "patients",
+      localField: "patientId",
+      foreignField: "_id",
+      as: "patient"
+    }
+  },
+  {
+    $unwind: "$patient"
+  },
+  {
+    $project: {
+      _id: 0,
+      totalAmount: 1,
+      patientName: "$patient.patientName"
+    }
+  }
+]).toArray()
+)
+
+MongoQuery-2
+/* Write a query to Show Appointment Details With Patient Information
+
+Sample Output:
+--------------
+[                                                                               
+  [                                                                               
+  {                                                                             
+    appointmentDate: ISODate('2026-06-15T00:00:00.000Z'),                       
+    patientName: 'Rahul Sharma',                                                
+    disease: 'Fever'                                                            
+  },                                                                            
+  ......//more documents if any                                                                         
+] 
+
+*/
+printjson(/*Write your Query here*/)
+
+
+MongoQuery-3
+/* Write a query to Show Appointment Details With Doctor Information
+
+Sample Output:
+--------------
+[                                                                               
+  {                                                                             
+    appointmentDate: ISODate('2026-06-15T00:00:00.000Z'),                       
+    doctorName: 'Dr. Sneha Rao',                                                
+    specialization: 'General Medicine'                                          
+  },                                                                            
+  ......//more documents if any                                                                         
+] 
+
+*/
+printjson(/*Write your Query here*/)
+db.appointments
+
+MongoQuery-4
+/* Write a query to Show Admission Details With Room Information
+
+Sample Output:
+--------------
+[                                                                               
+  {                                                                             
+    patientName: 'Rahul Sharma',                                                
+    roomNumber: 101,                                                            
+    roomType: 'General'                                                         
+  },                                                                            
+  ......//more documents if any                                                                         
+] 
+
+*/
+printjson(/*Write your Query here*/)
+
+
+
+24/6/26
+
+Mongo-1
+/*
+Write a MongoDB query to find students aged between 18 and 21
+and display student_id, name and age only.
+
+Collection: 'stucollection'
+
+Reference Document:
+----------------------
+{
+    "student_id": "S1001",
+    "name": "Alice Johnson",
+    "age": 18,
+    "contact": {
+      "email": "alice@example.com",
+      "phone": "123-456-7890",
+      "address": {
+        "street": "123 Maple St",
+        "city": "New York",
+        "state": "NY",
+        "zip": "10001"
+      }
+    },
+    "enrolled_courses": ["Java", "Python"],
+    "exams": [
+      {
+        "subject": "Java",
+        "scores": [
+          { "type": "quiz", "score": 80 },
+          { "type": "midterm", "score": 75 },
+          { "type": "final", "score": 90 }
+        ],
+        "passed": true
+      },
+      {
+        "subject": "Python",
+        "scores": [
+          { "type": "quiz", "score": 70 },
+          { "type": "midterm", "score": 65 },
+          { "type": "final", "score": 85 }
+        ],
+        "passed": true
+      }
+    ],
+    "skills": ["Java", "Spring Boot"],
+    "guardian": {
+      "name": "Robert Johnson",
+      "relation": "Father",
+      "contact": "robert.j@example.com"
+    }
+}
+
+Sample Output:
+--------------
+[                                                                               
+  {                                                                             
+    student_id: 'S1001',                                                        
+    name: 'Alice Johnson',                                                      
+    age: 18                                                                     
+  },                                                                            
+  {                                                                             
+    student_id: 'S1002',                                                        
+    name: 'Bob Smith',                                                          
+    age: 19                                                                     
+  }
+]
+
+
+Query Reference:
+-------------------
+printjson() : JS library function to display the JSON Object data.
+In db.<collection>.find():
+	db -> Refers to the database.
+	<collection> -> Your collection name
+	find() -> Method to write the selection and projection part of the query.
+
+*/
+	
+printjson(
+	db.employees.find()
+)
+
+Mongo-2
+/*
+Write a MongoDB query to find students whose guardian is a "Father"
+and display student_id, name only.
+
+Collection: 'stucollection'
+
+Reference Document:
+----------------------
+{
+    "student_id": "S1001",
+    "name": "Alice Johnson",
+    "age": 18,
+    "contact": {
+      "email": "alice@example.com",
+      "phone": "123-456-7890",
+      "address": {
+        "street": "123 Maple St",
+        "city": "New York",
+        "state": "NY",
+        "zip": "10001"
+      }
+    },
+    "enrolled_courses": ["Java", "Python"],
+    "exams": [
+      {
+        "subject": "Java",
+        "scores": [
+          { "type": "quiz", "score": 80 },
+          { "type": "midterm", "score": 75 },
+          { "type": "final", "score": 90 }
+        ],
+        "passed": true
+      },
+      {
+        "subject": "Python",
+        "scores": [
+          { "type": "quiz", "score": 70 },
+          { "type": "midterm", "score": 65 },
+          { "type": "final", "score": 85 }
+        ],
+        "passed": true
+      }
+    ],
+    "skills": ["Java", "Spring Boot"],
+    "guardian": {
+      "name": "Robert Johnson",
+      "relation": "Father",
+      "contact": "robert.j@example.com"
+    }
+}
+
+Sample Output:
+--------------
+[                                                                               
+  {                                                                             
+    student_id: 'S1001',                                                        
+    name: 'Alice Johnson'                                                       
+  },                                                                            
+  {                                                                             
+    student_id: 'S1003',                                                        
+    name: 'Charlie Williams'                                                    
+  }
+]
+
+
+Query Reference:
+-------------------
+printjson() : JS library function to display the JSON Object data.
+In db.<collection>.find():
+	db -> Refers to the database.
+	<collection> -> Your collection name
+	find() -> Method to write the selection and projection part of the query.
+
+*/
+	
+printjson(
+	db.stucollection.find()
+)

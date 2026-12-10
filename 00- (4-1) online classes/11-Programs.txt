@@ -1,0 +1,543 @@
+25/06/26
+
+1
+A music app stores the IDs of songs played by a user during a day. Some songs 
+may be played multiple times. The app wants to display the playlist again, but 
+with songs arranged in descending order of their play frequency.
+
+Rules:
+    - Songs played more times should appear before songs played fewer times.
+    - If two songs have the same frequency, they should appear in the same 
+      order in which they first appeared in the original list.
+    - Each song ID should be printed as many times as it appeared originally.
+    
+Input Format:
+-------------
+Line 1: An integer N, representing the number of song plays.
+Line 2: N space-separated integers representing the song IDs.
+
+Output Format:
+--------------
+Print N space-separated integers representing the song IDs sorted by descending 
+frequency.
+
+
+Sample Input-1:
+---------------
+19
+1 2 2 3 3 3 4 4 5 5 5 5 6 6 6 7 8 9 10
+
+Sample Output-1:
+----------------
+5 5 5 5 3 3 3 6 6 6 2 2 4 4 1 7 8 9 10
+
+Explanation:
+------------
+Frequency of 5 is 4, so it comes first.
+Frequency of 3 and 6 is 3. Since 3 appeared before 6, 3 comes first.
+Frequency of 2 and 4 is 2. Since 2 appeared before 4, 2 comes first.
+
+
+Sample Input-2:
+---------------
+10
+4 4 5 6 5 6 6 7 7 7
+
+Sample Output-2:
+----------------
+6 6 6 7 7 7 4 4 5 5
+
+Explanation:
+------------
+6 and 7 both occur 3 times.
+But 6 appears first in the original list, so all 6s come before all 7s.
+
+
+Sample Input-3:
+---------------
+8
+9 8 7 6 5 4 3 2
+
+Sample Output-3:
+----------------
+9 8 7 6 5 4 3 2
+
+Explanation:
+------------
+All elements have frequency 1.
+So the original order is maintained.
+
+
+Sample Input-4:
+---------------
+12
+10 20 10 30 20 20 40 10 30 30 30 50
+
+Sample Output-4:
+----------------
+30 30 30 30 10 10 10 20 20 20 40 50
+
+Explanation:
+------------
+30 occurs 4 times.
+10 and 20 occur 3 times each. Since 10 appeared before 20, 10 comes first.
+
+
+2
+A number-analysis dashboard displays a list of numbers. The system wants to 
+highlight special numbers based on the following condition:
+    A number is called balanced if:
+    - frequency of the number in the list = number of prime factors of that number
+
+Prime factors must be counted with repetition.
+
+For example:
+    - 12 = 2 × 2 × 3
+    - So, 12 has 3 prime factors.
+
+Your task is to print all balanced numbers in ascending order.
+If no balanced number exists, print -1.
+
+Input Format:
+-------------
+Line 1: An integer N, representing the size of the list.
+Line 2: N space-separated integers representing the numbers.
+
+Output Format:
+--------------
+Print all balanced numbers in ascending order.
+If no such number exists, print -1.
+
+Important Note:
+---------------
+For this problem: 0 and 1 have 0 prime factors. So they can be selected only 
+if they appear 0 times, which is impossible in the given list. Therefore, 
+0 and 1 will not be part of the answer.
+
+Sample Input-1:
+---------------
+7
+4 2 12 25 12 12 25
+
+Sample Output-1:
+----------------
+2 12 25
+
+Explanation:
+------------
+2 = 2, so it has 1 prime factor. It appears 1 time.
+12 = 2 × 2 × 3, so it has 3 prime factors. It appears 3 times.
+25 = 5 × 5, so it has 2 prime factors. It appears 2 times.
+So the answer is:2 12 25
+
+
+Sample Input-2:
+---------------
+7
+6 6 8 8 8 10 11
+
+Sample Output-2:
+----------------
+6 8 11
+
+Explanation:
+------------
+6 = 2 × 3, prime factor count = 2, appears 2 times.
+8 = 2 × 2 × 2, prime factor count = 3, appears 3 times.
+10 = 2 × 5, prime factor count = 2, appears 1 time, so it does not match.
+11 has 1 prime factor and appears 1 time.
+So selected numbers are 6, 8, and 11.
+
+
+Sample Input-3:
+---------------
+6
+5 5 9 9 9 16
+
+Sample Output-3:
+----------------
+-1
+
+Explanation:
+------------
+5 has 1 prime factor but appears 2 times.
+9 = 3 × 3, prime factor count is 2 but appears 3 times.
+16 = 2 × 2 × 2 × 2, prime factor count is 4 but appears 1 time.
+No number satisfies the condition.
+
+Sample Input-4:
+---------------
+10
+18 18 18 7 49 49 27 27 27 27
+
+Sample Output-4:
+----------------
+7 18 49
+
+Explanation:
+------------
+18 = 2 × 3 × 3, prime factor count = 3, appears 3 times.
+7 has 1 prime factor, appears 1 time.
+49 = 7 × 7, prime factor count = 2, appears 2 times.
+27 = 3 × 3 × 3, prime factor count = 3, appears 4 times, so it is not selected.
+
+
+3
+A security drone is placed on a square grid. The drone can monitor another 
+object if the object is located:
+    - In the same row,
+    - In the same column,
+    - Or on the same diagonal.
+
+You are given the position of the drone and the position of an intruder object.
+Determine whether the drone can monitor the intruder.
+
+Input Format:
+-------------
+Line-1: An integer x1, y1, x2, y2.
+x1 - representing the x-coordinate of the drone.
+y1 - representing the y-coordinate of the drone.
+x2 - representing the x-coordinate of the intruder.
+y2 - representing the y-coordinate of the intruder.
+
+Output Format:
+--------------
+Print "Yes" if the drone can monitor the intruder. Otherwise, print "No".
+
+Sample Input-1:
+---------------
+4 5 6 7
+
+Sample Output-1:
+----------------
+Yes
+
+Explanation:
+------------
+Drone position = (4, 5)
+Intruder position = (6, 7)
+
+The difference in x-coordinates is: |4 - 6| = 2
+The difference in y-coordinates is: |5 - 7| = 2
+Since both differences are equal, the intruder is on the same diagonal.
+So the output is: Yes
+
+
+Sample Input-2:
+---------------
+1 1 3 2
+
+Sample Output-2:
+----------------
+No
+
+Explanation:
+------------
+Drone position = (1, 1)
+Intruder position = (3, 2)
+They are not in the same row, same column, or same diagonal.
+So the output is: No
+
+
+Sample Input-3:
+---------------
+5 8 5 2
+
+Sample Output-3:
+----------------
+Yes
+
+Explanation:
+------------
+Both points have the same x-coordinate: x1 = x2 = 5
+So they are in the same column.
+
+
+Sample Input-4:
+---------------
+7 3 2 3
+
+Sample Output-4:
+----------------
+Yes
+
+Explanation:
+------------
+Both points have the same y-coordinate: y1 = y2 = 3
+So they are in the same row.
+
+
+4
+Sreedhar is a farmer, and he started harvesting the watermelon crop, 
+the crop grown very well. There are several watermelons in the crop. 
+Sreedhar started picking up the watermelons one by one.
+After each pick, he keeps the watermelon in a truck placed inside the crop.
+
+The crop is in the from of 2D grid of size m*n.
+You will be given the positions of the truck, Sreedhar's, and the watermelons.  
+Positions are represented by the cells in the 2D grid. 
+
+Your task is to find the minimum distance for Sreedhar to collect 
+all the watermelons and put them inside the truck one by one. 
+
+Sreedhar can only take at most one watermelon at one time 
+and can move in four directions - up, down, left and right, to the adjacent cell. 
+The distance is represented by the number of moves.
+
+Input Format:
+-------------
+Line-1: Two space separated integers m and n, size of crop. 
+Line-2: Two space separated integers, position of the truck. 
+Line-3: Two space separated integers, position of Sreedhar.
+Line-4: An integer W, number of watermelons in the crop.
+Next W lines: Two space separated integers, positions of watermelon. 
+
+Output Format:
+--------------
+An integer, minimum distance covered by Sreedhar to pickup all the watermelons
+
+
+Sample Input-1:
+---------------
+5 7		//size of the crop as 2D grid.
+2 2		//Truck Position
+4 4		//Sreedhar Position
+2		//Number of watermelons
+3 0		//Watermelon positions
+2 5
+
+Sample Output-1:
+----------------
+12
+
+Explanation:
+------------
+Watermelon 1 at (3, 0): Distance from truck (2, 2) to watermelon (3, 0):
+|2 - 3| + |2 - 0| = 1 + 2 = 3
+
+So, truck to watermelon and back to truck: 3 + 3 = 6
+Watermelon 2 at (2, 5): Distance from truck (2, 2) to watermelon (2, 5):
+|2 - 2| + |2 - 5| = 0 + 3 = 3
+
+So, truck to watermelon and back to truck: 3 + 3 = 6
+Total if every trip starts from truck 6 + 6 = 12
+
+But initially, Sreedhar starts from (4, 4), not from the truck.
+So we should choose the first watermelon carefully.
+
+Option 1: Pick (3, 0) first
+Distance from Sreedhar (4, 4) to (3, 0): |4 - 3| + |4 - 0| = 1 + 4 = 5
+Then from (3, 0) to truck (2, 2): |3 - 2| + |0 - 2| = 1 + 2 = 3
+
+First trip cost: 5 + 3 = 8
+Then pick second watermelon (2, 5) from truck and return: 3 + 3 = 6
+Total: 8 + 6 = 14
+
+Option 2: Pick (2, 5) first
+Distance from Sreedhar (4, 4) to (2, 5): |4 - 2| + |4 - 5| = 2 + 1 = 3
+Then from (2, 5) to truck (2, 2): |2 - 2| + |5 - 2| = 0 + 3 = 3
+First trip cost: 3 + 3 = 6
+
+Then pick second watermelon (3, 0) from truck and return: 3 + 3 = 6
+
+Total: 6 + 6 = 12
+Minimum Distance Comparing both possible orders: Option 1 = 14 Option 2 = 12
+Minimum distance is: 12
+
+
+Sample Input-2:
+---------------
+6 6
+1 1
+3 3
+3
+0 5
+1 2
+4 4
+
+Sample Output-2:
+----------------
+22
+
+Explanation:
+------------
+Truck position = (1,1)
+Sreedhar position = (3,3)
+
+Watermelons: (0,5), (1,2), (4,4)
+Base distance if every watermelon is collected from truck:
+    - Truck to (0,5) = |1-0| + |1-5| = 5, Round trip = 10
+    - Truck to (1,2) = |1-1| + |1-2| = 1, Round trip = 2
+    - Truck to (4,4) = |1-4| + |1-4| = 6, Round trip = 12
+    Total base distance: 10 + 2 + 12 = 24
+
+Best first watermelon is (1,2):Sreedhar to (1,2) = |3-1| + |3-2| = 3
+Truck to (1,2) = 1 Saving = 1 - 3 = -2
+
+Best saving among all choices is 2, by choosing (4,4) first.
+So minimum distance: 24 - 2 = 22
+
+
+5
+There are N treasure chambers arranged in a row. Initially, all chambers 
+are sealed.
+
+You are given a royal pass, but it can be used only once. With this pass, 
+you may open any one chamber. Inside every chamber, there is a scroll 
+that tells you the number of  another chamber to open next.
+
+You continue opening chambers using the scrolls you find. The process 
+stops when  the scroll points to a chamber that has already been opened.
+
+You are given an array scrolls[], where the i-th chamber contains a scroll 
+pointing to chamber scrolls[i]. The values in scrolls[] are from 0 to N-1 
+and no value is repeated.
+
+Your task is to find the maximum number of chambers that can be opened, 
+including the first chamber opened using the royal pass.
+
+Input Format:
+-------------
+Line 1: An integer N, number of chambers.
+Line 2: N space-separated integers, scrolls[].
+
+Output Format:
+--------------
+Print an integer, the maximum number of chambers that can be opened.
+
+
+Sample Input-1:
+---------------
+8
+7 4 6 2 1 0 3 5
+
+Sample Output-1:
+----------------
+3
+
+Explanation:
+-----------
+One possible chain: 0 → 7 → 5 → 0
+Chambers opened: 0, 7, 5
+Total = 3
+
+Another possible chain: 2 → 6 → 3 → 2
+Chambers opened: 2, 6, 3
+Total = 3
+
+So the maximum number of chambers that can be opened is: 3
+
+
+Sample Input-2:
+---------------
+6
+3 2 4 0 5 1
+
+Sample Output-2:
+----------------
+4
+
+
+Sample Input-3:
+---------------
+5
+0 1 2 3 4
+
+Sample Output-3:
+----------------
+1
+
+
+6
+A game company prints special badges. Each badge has two numbers:
+1). one number on the visible side  2). one number on the hidden side
+
+Initially, all badges are placed with their visible side facing up.
+You are allowed to flip any number of badges. After flipping, a number is 
+called safe if:
+    - It is present on the hidden side of at least one badge.
+    - It is not present on the visible side of any badge.
+
+Your task is to find the minimum possible safe number after flipping 
+any number of badges. If no safe number can be formed, print 0.
+
+Input Format:
+-------------
+Line 1: An integer N, representing the number of badges.
+Line 2: N space-separated integers representing the numbers on the visible side.
+Line 3: N space-separated integers representing the numbers on the hidden side.
+
+Output Format:
+--------------
+Print a single integer representing the minimum possible safe number.
+If no such number exists, print 0.
+
+Sample Input-1
+--------------
+5
+1 2 4 4 7
+1 3 4 1 3
+
+Sample Output-1
+---------------
+2
+
+Explanation
+-----------
+Badge 1 has 1 on both sides, so 1 is blocked.
+Badge 3 has 4 on both sides, so 4 is blocked.
+Possible safe numbers are 2, 3, and 7.
+Minimum safe number is 2.
+
+
+Sample Input-2
+--------------
+1
+1
+1
+
+Sample Output-2
+---------------
+0
+
+Explanation
+-----------
+The only badge has 1 on both sides. So 1 can never become safe.
+Hence, output is 0.
+
+
+Sample Input-3
+--------------
+4
+5 6 7 8
+9 10 11 12
+
+Sample Output-3
+---------------
+5
+
+Explanation
+-----------
+No badge has the same number on both sides.
+So the minimum number among all visible and hidden numbers is 5.
+
+
+Sample Input-4
+--------------
+5
+3 3 4 5 6
+3 7 4 2 6
+
+Sample Output-4
+---------------
+2
+
+Explanation
+-----------
+Badges with same numbers on both sides are:
+3 3, 4 4, 6 6
+So 3, 4, and 6 are blocked.
+
+Remaining possible numbers are 7, 5, and 2. Minimum safe number is 2.
+
+

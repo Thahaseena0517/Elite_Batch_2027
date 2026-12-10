@@ -1,0 +1,389 @@
+Python Programs
+Python - 1
+
+'''
+Write a python program to read a comma-separated values file and print its 
+contents in table format, replacing commas with tabs or spaces.
+
+Input File: 
+------
+file.csv
+
+Output:
+-------
+name age
+John 20
+Jane 25
+
+Explanation:
+-------------
+File contains:- 
+
+name,age
+John,20
+Jane,25
+
+
+Python - 2
+Write python code for a method which takes a String (a sentence) as input 
+and returns a Map. The Map key is String (word in the String) and 
+value is frequency of the word in the given sentence.
+(In the words ignore any special characters)
+
+Sample Input:
+-------------
+Java is fun, and Ja#va@ is powerful 
+
+Sample Output:
+--------------
+java: 2
+is: 2
+fun: 1
+and: 1
+powerful: 1
+
+
+def f(sen):
+    sen=sen.lower()
+    s1="";
+    for ch in sen:
+        if ch.isalpha() or ch.isspace():
+            s1+=ch;
+    words=s1.split()
+    freq_map={}
+    for word in words:
+        if word in freq_map:
+            freq_map[word]+=1
+        else:
+            freq_map[word]=1
+    return freq_map
+
+s=input()
+r=f(s)
+for w,c in r.items():
+    print(f"{w}: {c}")
+
+
+
+Python - 3
+Write a python program to find the nth prime number. 
+The value of n should be input by the user.
+
+Sample Input:
+---------------
+5
+
+Sample Output:
+-----------------
+11
+
+def is_prime(n):
+    if n<2:
+        return False
+    for i in range(2,n//2+1):
+        if n%i==0:
+            return False
+    return True
+
+def nth_prime(n):
+    count=0
+    num=1
+    while count<n:
+        num+=1
+        if is_prime(num):
+            count+=1
+    return num
+
+n=int(input())
+r=nth_prime(n)
+print(r)
+
+
+Python - 4
+Write a python program to convert a decimal number to binary using both
+1. Recursive method
+2. Iterative method
+
+Implement the methods in Solution class and return the binary number.
+
+Sample Input:
+---------------
+10
+
+Sample Output:
+------------------
+Binary (Recursive): 1010
+Binary (Iterative): 1010
+
+def bin_it(n):
+    if n==0:
+        return "0"
+    res=""
+    while n>0:
+        r=n%2
+        res=str(r)+res  
+        n=n//2
+    return res
+
+def bin_re(n):
+    if n==0:
+        return ""
+    return bin_re(n//2)+str(n%2)
+    
+n=int(input())
+iter_ans=bin_it(n)
+rec_ans=bin_re(n) if n!=0 else "0"
+print("Binary (Recursive): "+iter_ans)
+print("Binary (Iterative): "+rec_ans)
+
+
+Python - 6
+
+'''
+
+Write a Python code to return the length of longest sub-string without repeating 
+characters
+
+Sample Input: 
+-------------
+abcabcbb
+
+Sample Output: 
+--------------
+3
+
+'''
+
+Python - 7
+'''
+Problem: 
+--------
+Write a Python code to identify the nth largest number without 
+sorting the array
+
+
+Sample Input:
+-------------
+4 2
+3 1 5 2
+
+Sample Output:
+--------------
+3
+
+'''
+
+Python - 8
+'''
+
+Problem: 
+Write Python code to identify if given two strings are Anagrams 
+(strings that contain same set of alphabets)
+
+Sample Input: 
+-------------
+listen silent
+
+Sample Output: 
+--------------
+true
+
+'''
+
+Python 9 
+'''
+
+Write python program to find and return minimum number of denominations – given 
+an infinite supply of each denomination of {1, 2, 5, 10, 20, 50, 100, 200,500, 
+2000} and a target value N
+
+Sample Input: 
+-------------
+187
+
+Sample Output: 
+--------------
+[100, 50, 20, 10, 5, 2]
+
+'''
+
+Python - 10
+'''
+
+Write Java code to print system date & time in format like 
+2021-10-02 10:30:00 AM
+
+Sample Output: 2025-06-04 11:35:27 AM
+
+'''
+
+Python - 11
+'''
+Write a Python Program to read a sentence and print each word reversed, but 
+maintain the original word order.
+
+Input: 
+------
+Java is fun
+
+Output:
+-------
+avaJ si nuf
+
+'''
+
+
+Python - 12
+'''
+
+Write a program that finds the longest substring that reads the same forwards 
+and backwards.
+
+Input: 
+------
+babad
+
+Output: 
+-------
+bab or aba
+
+'''
+
+Python-13
+
+'''
+
+Write a python program that reads a sentence and counts how many times each word 
+appears. Display only the words that occur more than once.
+
+Input: 
+------
+this is a test this test is easy
+
+Output:
+-------
+this -> 2
+is -> 2
+test -> 2
+
+'''
+
+words=input().split(' ')
+a={}
+for word in words:
+    if word in a:
+        a[word]+=1
+    else:
+        a[word]=1
+for w,c in a.items():
+    if(c>1):
+        print(f"{w} -> {c}")
+
+
+
+
+Python-14
+'''
+
+Write a program that reads a sentence, count and display the total number of 
+vowels and consonants.
+
+Input: 
+------
+Hello World
+
+Output:
+-------
+Vowels: 3, Consonants: 7
+
+'''
+vow=['a','e','i','o','u']
+str=input()
+v=0
+c=0
+for ch in str:
+    ch=ch.lower()
+    if ch in vow:
+        v+=1
+    elif ch.isalpha():
+        c+=1
+print(f"Vowels: {v}, Consonants: {c}")
+    
+
+
+Program 15
+'''
+Write a python program that reads two timestamps (yyyy-MM-dd HH:mm:ss format) and
+display the time elapsed between them in minutes and seconds.
+
+Input: 
+------
+2025-06-04 10:30:00
+2025-06-04 11:15:40
+
+Output: 
+-------
+Elapsed: 45 minutes 40 seconds
+'''
+
+a=input().split(' ')
+b=input().split(' ')
+
+min1=int(a[1].split(":")[0])*60+int(a[1].split(":")[1])
+min2=int(b[1].split(":")[0])*60+int(b[1].split(":")[1])
+# print(min1)
+# print(min2)
+sec1=int(a[1].split(":")[2])
+sec2=int(b[1].split(":")[2])
+# print(sec1)
+# print(sec2)
+t1=min1*60+sec1
+t2=min2*60+sec2
+# print(t1)
+# print(t2)
+d=t2-t1
+# print(d)
+m=d//60
+s=d%60
+print(f"Elapsed: {m} minutes {s} seconds")
+
+
+
+'''
+
+Write a python program, for given a birthdate in yyyy-MM-dd format, calculate 
+the person’s current age in years, months, and days.
+
+Input:
+------
+1990-05-25
+
+Output:
+-------
+Age: 34 years, 0 months, 10 days
+
+'''
+
+from datetime import datetime
+b=input().split('-')
+byr=int(b[0])
+bmon=int(b[1])
+bday=int(b[2])
+t=datetime.today()
+cyr=t.year
+cmon=t.month
+cday=t.day
+yr=cyr-byr
+mon=cmon-bmon
+day=cday-bday
+print(f"yr:{yr} mon:{mon} day:{day}")
+if day<0:
+    mon-=1
+    day+=31
+print(f"yr:{yr} mon:{mon} day:{day}")
+if mon<0:
+    yr-=1
+    mon+=12
+
+print(f"Age: {yr} years, {mon} months, {day} days" )
+

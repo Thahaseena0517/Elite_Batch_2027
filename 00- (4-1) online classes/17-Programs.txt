@@ -1,0 +1,259 @@
+Aug 3rd
+
+
+Mr Shravan is given a word W, and W cosists of lowercase alphabets only. 
+Mr Shravan is interested to find the substring which is smallest in length 
+the which occurs only one in the word W.
+
+Your task is to help Mr Sharavan to return the length of the smallest 
+substring of W according to the above statement.
+
+Input Format:
+-------------
+A String W, consists of lowercase letters.
+
+Output Format:
+--------------
+An integer result.
+
+
+Sample Input-1:
+---------------
+abbaabab
+
+Sample Output-1:
+----------------
+2
+
+
+Sample Input-2:
+---------------
+rererer
+
+Sample Output-2:
+----------------
+5
+
+
+Sukumar is a mathematics teacher.
+Sukumar is always intersted to create logical problems.
+He has given a problem to the students to solve it.
+Students are given sentence with set of words, students has to find two words
+W1 and W2, such that there should be no common letters between W1 and W2, 
+and return the product of W1.length and W2.length.
+If there are no such words in the sentence return 0.
+
+Your task is to solve the problem given by Sukumar and help the students.
+
+Input Format:
+-------------
+Space separated strings, the sentence with set of words[].
+
+Output Format:
+--------------
+Print an integer, maximum product of two max length words.
+
+
+Sample Input-1:
+---------------
+there is an wondeful event going to happen in the school
+
+Sample Output-1:
+----------------
+30
+
+Explanation: 
+------------
+The two words will be "there", "school".
+or "going", "happen"..etc
+
+
+Sample Input-2:
+---------------
+elegant jewels are made here
+
+Sample Output-2:
+----------------
+0
+
+Explanation: 
+------------
+All words have atleast one letter in common.
+
+There are a series of bulbs numbered from 1 to n and initially all bulbs are 
+turned off.
+
+Now there are n istructions to be followed sequentially which are represented 
+in an array a[],where a[i] is the value where you have to turn on a[i]-th bulb
+in the series.
+
+After every instructions you need to find a contiguous series of bulbs which 
+are turned on such that it cannot be extended in either direction.
+
+Given an integer k return the recent instruction at which there exists exactly 
+'k'contiguous series of bulbs. If no such series exists, return -1.
+
+Input Format:
+-------------
+Line-1: an integer n represents the number of instructions
+Line-2: n space seperated integers represents instructions to be followed sequentially.
+Line-3: An integer k.
+
+Output Format:
+--------------
+return an integer represents recent instruction number.
+
+Sample Input-1:
+---------------
+5
+3 5 1 2 4
+1
+
+Sample Output-1:
+----------------
+4
+
+Explanation:
+------------
+Step 1: "00100", sets: ["1"]
+Step 2: "00101", sets: ["1", "1"]
+Step 3: "10101", sets: ["1", "1", "1"]
+Step 4: "11101", sets: ["111", "1"]
+Step 5: "11111", sets: ["11111"]
+The recent step at which there exists a group of size 1 is step 4.
+
+
+Sample Input-2:
+---------------
+5
+3 1 5 4 2
+2
+
+Sample Output-2:
+----------------
+-1
+
+Explanation:
+-------------
+Step 1: "00100", sets: ["1"]
+Step 2: "10100", sets: ["1", "1"]
+Step 3: "10101", sets: ["1", "1", "1"]
+Step 4: "10111", sets: ["1", "111"]
+Step 5: "11111", sets: ["11111"]
+No group of size 2 exists during any step.
+
+
+
+Mr David Blaine is a famous magician, He has given a row of boxes[],where ith-box 
+has box[i] amount of gold. He has also given an integer P.
+
+Mr David Blaine, will separate the boxes into continuous row groups, where 
+each group can contain atmost P number of boxes. After grouping is done, he
+will perform the magic, then the amount of gold in each box of the group 
+maximized to their group's highest amount of gold (i.e., if the group is [2,6,3],
+after magic, the group is updated to [6,6,6] ).
+
+Your task is to return the maximum amount of gold in the given row of boxes
+after magic is performed by Mr David Blaine.
+
+
+Input Format:
+-------------
+Line-1: Two space separated integers N and P, N number of boxes and P
+Line-2: N comma separated integers, amount of gold in each box.
+
+Output Format:
+--------------
+Print an integer result.
+
+
+Sample Input-1:
+---------------
+7 3
+3,5,12,8,9,3,14
+
+Sample Output-1:
+----------------
+86
+
+Explanation: 
+------------
+The boxes after grouping are [12,12,12,8,14,14,14]
+
+
+Sample Input-2:
+---------------
+14 4
+2,3,7,1,5,3,8,10,5,2,1,1,3,7
+
+Sample Output-2:
+----------------
+114
+
+Explanation: 
+------------
+The boxes after grouping are [7,7,7,7,8,8,8,8,10,10,10,10,7,7]
+
+
+
+There are a series of bulbs numbered from 1 to n and initially all bulbs are 
+turned off.
+
+Now there are n istructions to be followed sequentially which are represented 
+in an array a[],where a[i] is the value where you have to turn on a[i]-th bulb
+in the series.
+
+After every instructions you need to find a contiguous series of bulbs which 
+are turned on such that it cannot be extended in either direction.
+
+Given an integer k return the recent instruction at which there exists exactly 
+'k'contiguous series of bulbs. If no such series exists, return -1.
+
+Input Format:
+-------------
+Line-1: an integer n represents the number of instructions
+Line-2: n space seperated integers represents instructions to be followed sequentially.
+Line-3: An integer k.
+
+Output Format:
+--------------
+return an integer represents recent instruction number.
+
+Sample Input-1:
+---------------
+5
+3 5 1 2 4
+1
+
+Sample Output-1:
+----------------
+4
+
+Explanation:
+------------
+Step 1: "00100", sets: ["1"]
+Step 2: "00101", sets: ["1", "1"]
+Step 3: "10101", sets: ["1", "1", "1"]
+Step 4: "11101", sets: ["111", "1"]
+Step 5: "11111", sets: ["11111"]
+The recent step at which there exists a group of size 1 is step 4.
+
+
+Sample Input-2:
+---------------
+5
+3 1 5 4 2
+2
+
+Sample Output-2:
+----------------
+-1
+
+Explanation:
+-------------
+Step 1: "00100", sets: ["1"]
+Step 2: "10100", sets: ["1", "1"]
+Step 3: "10101", sets: ["1", "1", "1"]
+Step 4: "10111", sets: ["1", "111"]
+Step 5: "11111", sets: ["11111"]
+No group of size 2 exists during any step.

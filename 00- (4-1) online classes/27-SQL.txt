@@ -1,0 +1,371 @@
+15-Aug 5-SQL
+
+Query-18
+/*
+Write a query to display complete enrollment information by combining student, 
+course, and enrollment details.
+Include all enrollment records irrespective of their status.
+Output must be order by Student ID, Enrollment Date
+
+Output Fields:
+    enrollment_id
+    student_id
+    student_name
+    department
+    course_id
+    course_name
+    category
+    enrollment_date
+    status
+    marks
+
+
+DATABASE NAME: fs
+
+students: 
+student_id, student_name, department,  city, joined_date
+
+courses: 
+course_id, course_name, category, difficulty_level, fee
+
+enrollments: 
+enrollment_id,student_id,course_id,enrollment_date,completion_date,marks,status
+
+
+Sample Output:
+--------------
+enrollment_id	student_id	student_name	department	course_id	course_name	            category	    enrollment_date	status	    marks
+1001	        1	        Aarav	        CSE	        101	        Java Programming	    Programming	    2024-01-10	    Completed	88.00
+1002	        1	        Aarav	        CSE	        103	        Python for Data Science	Data Science	2024-04-01	    Completed	92.00
+...
+
+
+*/
+
+use fs;
+
+-- write your query below
+
+
+Query-19
+/*
+Write a query to display all completed enrollments and calculate the number of 
+days taken by each student to complete the course.
+Output must be order by Student ID and Completion Date.
+
+Output Fields:
+    student_id
+    student_name
+    course_name
+    category
+    enrollment_date
+    completion_date
+    days_taken
+    marks
+
+
+DATABASE NAME: fs
+
+students: 
+student_id, student_name, department,  city, joined_date
+
+courses: 
+course_id, course_name, category, difficulty_level, fee
+
+enrollments: 
+enrollment_id,student_id,course_id,enrollment_date,completion_date,marks,status
+
+
+Sample Output:
+--------------
+student_id	student_name	course_name	            category	    enrollment_date	completion_date	days_taken	marks
+1	        Aarav	        Java Programming	    Programming	    2024-01-10	    2024-03-10	    60	        88.00
+1	        Aarav	        Python for Data Science	Data Science	2024-04-01	    2024-06-15	    75	        92.00
+...
+
+
+*/
+
+use fs;
+
+-- write your query below
+
+Query-20
+/*
+Write a query to calculate completed-course statistics for every student who 
+has completed at least one course. Calculate the total number of completed 
+courses, average marks, highest marks, lowest marks, and total course fees.
+Output must be order by Average Marks in Descending order.
+
+Output Fields:
+    student_id
+    student_name
+    department
+    completed_courses
+    average_marks
+    highest_marks
+    lowest_marks
+    total_completed_fee
+
+
+DATABASE NAME: fs
+
+students: 
+student_id, student_name, department,  city, joined_date
+
+courses: 
+course_id, course_name, category, difficulty_level, fee
+
+enrollments: 
+enrollment_id,student_id,course_id,enrollment_date,completion_date,marks,status
+
+
+Sample Output:
+--------------
+student_id	student_name	department	completed_courses	average_marks	highest_marks	lowest_marks	total_completed_fee
+5	        Eshan	        AIML	    3	                93.67	        96.00	        91.00	        17000.00
+2	        Bhavana	        AIML	    2	                92.00	        95.00	        89.00	        9500.00
+...
+
+
+*/
+
+use fs;
+
+-- write your query below
+
+Query-21
+
+/*
+Write a query to find students who satisfy all the following conditions:
+    - Completed at least two courses
+    - Have average marks of at least 85
+    - Have not scored below 80 in any completed course
+Output must be order by Average Marks in Descening Order.
+
+Output Fields
+    student_id
+    student_name
+    department
+    completed_courses
+    average_marks
+    lowest_marks
+
+
+DATABASE NAME: fs
+
+students: 
+student_id, student_name, department,  city, joined_date
+
+courses: 
+course_id, course_name, category, difficulty_level, fee
+
+enrollments: 
+enrollment_id,student_id,course_id,enrollment_date,completion_date,marks,status
+
+
+Sample Output:
+--------------
+student_id	student_name	department	completed_courses	average_marks	lowest_marks
+5	        Eshan	        AIML	    3	                93.67	        91.00
+...
+
+
+*/
+
+use fs;
+
+-- write your query below
+
+//use claude
+Query-22
+/*
+Write a query to find departments having at least two students who:
+    - Completed at least two courses
+    - Have average marks of at least 85
+    - Have not scored below 80
+Calculate the number of such students and their combined average performance.
+
+Output Fields:
+    department
+    high_performer_count
+    high_performer_average
+
+Output must be order by Higher Performer Average
+
+
+DATABASE NAME: fs
+
+students: 
+student_id, student_name, department,  city, joined_date
+
+courses: 
+course_id, course_name, category, difficulty_level, fee
+
+enrollments: 
+enrollment_id,student_id,course_id,enrollment_date,completion_date,marks,status
+
+
+Sample Output:
+--------------
+department	high_performer_count	high_performer_average
+AIML	    3	                    91.39
+...
+
+
+*/
+
+use fs;
+USE fs;
+
+SELECT
+    department,
+    COUNT(student_id) AS high_performer_count,
+    ROUND(AVG(avg_marks), 2) AS high_performer_average
+FROM (
+    SELECT
+        s.student_id,
+        s.department,
+        AVG(e.marks) AS avg_marks
+    FROM students s
+    JOIN enrollments e ON s.student_id = e.student_id
+    WHERE e.status = 'Completed'
+    GROUP BY s.student_id, s.department
+    HAVING COUNT(e.enrollment_id) >= 2
+       AND AVG(e.marks) >= 85
+       AND MIN(e.marks) >= 80
+) AS student_perf
+GROUP BY department
+HAVING COUNT(student_id) >= 2
+ORDER BY high_performer_average DESC;
+-- write your query below
+
+Query-23
+/*
+Write a query to find students whose average marks are greater than the average 
+marks of all completed enrollments in their department.
+Also calculate the difference between the student average and department average.
+
+Output Fields:
+    student_id
+    student_name
+    department
+    student_average
+    department_average
+    average_difference
+
+Output must be order by Department and Average Difference in Descending order
+
+
+DATABASE NAME: fs
+
+students: 
+student_id, student_name, department,  city, joined_date
+
+courses: 
+course_id, course_name, category, difficulty_level, fee
+
+enrollments: 
+enrollment_id,student_id,course_id,enrollment_date,completion_date,marks,status
+
+
+Sample Output:
+--------------
+student_id	student_name	department	student_average	department_average	average_difference
+5	        Eshan	        AIML	    93.67	        91.25	            2.42
+2	        Bhavana	        AIML	    92.00	        91.25	            0.75
+...
+
+
+*/
+
+use fs;
+
+-- write your query below
+
+
+
+Query-24
+/*
+Write a query using a correlated subquery to find students whose average 
+completed-course marks are greater than the completed-course average of their 
+department.
+
+Output Fields:
+    student_id
+    student_name
+    department
+    student_average
+
+Output must be order by Department and Student Average
+
+
+DATABASE NAME: fs
+
+students: 
+student_id, student_name, department,  city, joined_date
+
+courses: 
+course_id, course_name, category, difficulty_level, fee
+
+enrollments: 
+enrollment_id,student_id,course_id,enrollment_date,completion_date,marks,status
+
+
+Sample Output:
+--------------
+student_id	student_name	department	student_average
+5	        Eshan	        AIML	    93.67
+2	        Bhavana	        AIML	    92.00
+...
+
+
+*/
+
+use fs;
+
+-- write your query below
+
+Query-25
+
+/*
+Write a query to display completed enrollments where the student scored more 
+than the average marks of that specific course.
+Also calculate how many marks the student scored above the course average.
+Output must be order by Course ID and Marks Above Average in Descending Order.
+
+Output Fields:
+    student_id
+    student_name
+    course_id
+    course_name
+    marks
+    course_average
+    marks_above_average
+
+
+DATABASE NAME: fs
+
+students: 
+student_id, student_name, department,  city, joined_date
+
+courses: 
+course_id, course_name, category, difficulty_level, fee
+
+enrollments: 
+enrollment_id,student_id,course_id,enrollment_date,completion_date,marks,status
+
+
+Sample Output:
+--------------
+student_id	student_name	course_id	course_name	        marks	course_average	marks_above_average
+1	        Aarav	        101	        Java Programming	88.00	82.33	        5.67
+6	        Farah	        101	        Java Programming	84.00	82.33	        1.67
+...
+
+
+*/
+
+use fs;
+
+-- write your query below

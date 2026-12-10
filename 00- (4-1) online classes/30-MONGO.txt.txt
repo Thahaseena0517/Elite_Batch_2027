@@ -1,0 +1,411 @@
+/*
+The IPL selection committee wants to prepare a report of all Indian specialist
+batsmen participating in the tournament.
+
+Write a MongoDB query to display the following information from the players 
+collection:
+
+Player Name,Country,Role,Age
+
+Display only those players who satisfy both of the following conditions:
+The player's country is "India".
+The player's role is "Batsman".
+
+==>Collection: teams<==
+Reference Document::
+
+{
+    "team_id": 1,
+    "team_name": "Chennai Super Kings",
+    "city": "Chennai",
+    "coach": "Stephen Fleming",
+    "titles_won": 5
+}
+
+==>Collection: players<==
+Reference Document
+
+{
+    "player_id": 1,
+    "player_name": "MS Dhoni",
+    "country": "India",
+    "role": "Wicket Keeper",
+    "age": 43,
+    "team_id": 1
+}
+
+Requirements::
+-------------
+Use the players collection.
+Display only the required fields.
+Do not display the MongoDB _id field.
+Do not sort the output.
+
+==>Collection: match_performance<==
+Reference Document
+
+{
+    "match_no": 1,
+    "player_id": 1,
+    "runs": 42,
+    "wickets": 0,
+    "catches": 1,
+    "strike_rate": 145.50
+}
+
+Sample Output:
+--------------
+[
+  {
+    player_name: 'Ruturaj Gaikwad',
+    country: 'India',
+    role: 'Batsman',
+    age: 28
+  },
+  --more if any
+]
+
+Query Reference:
+-------------------
+printjson() : JS library function to display the JSON Object data.
+In db.<collection>.find():
+	db -> Refers to the database.
+	<collection> -> Your collection name
+	find() -> Method to write the selection and projection part of the query.
+
+*/
+	
+printjson(
+	db.collection_name.find()
+)
+
+
+/*
+The IPL management wants to identify experienced overseas players.
+
+Write a MongoDB query to display all fields of players who satisfy both of the 
+following conditions:
+
+The player's country is not "India".
+
+The player's age is greater than 30 years.
+
+============
+Requirements
+============
+Use the players collection.
+Display all fields.
+Use the $ne operator.
+Use the $gt operator.
+Do not sort the output.
+
+==>Collection: teams<==
+Reference Document::
+
+{
+    "team_id": 1,
+    "team_name": "Chennai Super Kings",
+    "city": "Chennai",
+    "coach": "Stephen Fleming",
+    "titles_won": 5
+}
+
+==>Collection: players<==
+Reference Document
+
+{
+    "player_id": 1,
+    "player_name": "MS Dhoni",
+    "country": "India",
+    "role": "Wicket Keeper",
+    "age": 43,
+    "team_id": 1
+}
+
+==>Collection: match_performance<==
+Reference Document
+
+{
+    "match_no": 1,
+    "player_id": 1,
+    "runs": 42,
+    "wickets": 0,
+    "catches": 1,
+    "strike_rate": 145.50
+}
+
+Sample Output:
+--------------
+[
+  {
+    _id: ObjectId('6a4de8b42b71e48123c4e4ad'),
+    player_id: 9,
+    player_name: 'Josh Hazlewood',
+    country: 'Australia',
+    role: 'Bowler',
+    age: 34,
+    team_id: 3
+  },
+  
+]  --more if any
+]
+
+Query Reference:
+-------------------
+printjson() : JS library function to display the JSON Object data.
+In db.<collection>.find():
+	db -> Refers to the database.
+	<collection> -> Your collection name
+	find() -> Method to write the selection and projection part of the query.
+
+*/
+	
+printjson(
+	db.collection_name.find()
+)
+
+
+/*
+The IPL bowling coach wants to identify young Indian bowlers for the development
+squad.
+Write a MongoDB query to display the following information:
+Player Name,Age,Team ID
+
+Display only those players who satisfy all of the following conditions:
+Country is "India"
+Role is "Bowler"
+Age is less than 30 years
+
+============
+Requirements
+============
+Use the players collection.
+Display only the required fields.
+Do not display _id.
+Use the $lt operator.
+Do not sort the output.
+
+==>Collection: teams<==
+Reference Document::
+
+{
+    "team_id": 1,
+    "team_name": "Chennai Super Kings",
+    "city": "Chennai",
+    "coach": "Stephen Fleming",
+    "titles_won": 5
+}
+
+==>Collection: players<==
+Reference Document
+
+{
+    "player_id": 1,
+    "player_name": "MS Dhoni",
+    "country": "India",
+    "role": "Wicket Keeper",
+    "age": 43,
+    "team_id": 1
+}
+
+==>Collection: match_performance<==
+Reference Document
+
+{
+    "match_no": 1,
+    "player_id": 1,
+    "runs": 42,
+    "wickets": 0,
+    "catches": 1,
+    "strike_rate": 145.50
+}
+
+Sample Output:
+--------------
+[
+  {
+    player_name: 'Arshdeep Singh',
+    age: 26,
+    team_id: 8
+  }  
+  --more if any
+]
+
+Query Reference:
+-------------------
+printjson() : JS library function to display the JSON Object data.
+In db.<collection>.find():
+	db -> Refers to the database.
+	<collection> -> Your collection name
+	find() -> Method to write the selection and projection part of the query.
+
+*/
+	
+printjson(
+	db.collection_name.find()
+)
+
+/*
+The IPL coaching staff wants to prepare a report of experienced wicket keepers.
+
+Write a MongoDB query to display all fields of players who satisfy both of the
+following conditions:
+Role is "Wicket Keeper"
+Age is greater than or equal to 30 years
+Sort the result by age in descending order.
+
+============
+Requirements
+============
+Use the players collection.
+Display all fields.
+Use the $gte operator.
+Sort the output by age in descending order.
+
+==>Collection: teams<==
+Reference Document::
+
+{
+    "team_id": 1,
+    "team_name": "Chennai Super Kings",
+    "city": "Chennai",
+    "coach": "Stephen Fleming",
+    "titles_won": 5
+}
+
+==>Collection: players<==
+Reference Document
+
+{
+    "player_id": 1,
+    "player_name": "MS Dhoni",
+    "country": "India",
+    "role": "Wicket Keeper",
+    "age": 43,
+    "team_id": 1
+}
+
+==>Collection: match_performance<==
+Reference Document
+
+{
+    "match_no": 1,
+    "player_id": 1,
+    "runs": 42,
+    "wickets": 0,
+    "catches": 1,
+    "strike_rate": 145.50
+}
+
+Sample Output:
+--------------
+[
+  {
+    _id: ObjectId('6a4de8b42b71e48123c4e4a5'),
+    player_id: 1,
+    player_name: 'MS Dhoni',
+    country: 'India',
+    role: 'Wicket Keeper',
+    age: 43,
+    team_id: 1
+  }  --more if any
+]
+
+Query Reference:
+-------------------
+printjson() : JS library function to display the JSON Object data.
+In db.<collection>.find():
+	db -> Refers to the database.
+	<collection> -> Your collection name
+	find() -> Method to write the selection and projection part of the query.
+
+*/
+	
+printjson(
+	db.collection_name.find()
+)
+
+/*
+The IPL selectors want to prepare a report of Indian players representing either
+Chennai Super Kings or Mumbai Indians.
+
+The corresponding Team IDs are:
+Chennai Super Kings → 1
+Mumbai Indians → 2
+Write a MongoDB query to display the following information:
+Player Name,Country,Role,Team ID
+
+Display only those players who satisfy both of the following conditions:
+Country is "India"
+Team ID is either 1 or 2
+Sort the output by Player Name in ascending order.
+
+============
+Requirements
+============
+Use the players collection.
+Display only the required fields.
+Do not display _id.
+Use the $in operator.
+Sort the output by player_name in ascending order.
+
+==>Collection: teams<==
+Reference Document::
+
+{
+    "team_id": 1,
+    "team_name": "Chennai Super Kings",
+    "city": "Chennai",
+    "coach": "Stephen Fleming",
+    "titles_won": 5
+}
+
+==>Collection: players<==
+Reference Document
+
+{
+    "player_id": 1,
+    "player_name": "MS Dhoni",
+    "country": "India",
+    "role": "Wicket Keeper",
+    "age": 43,
+    "team_id": 1
+}
+
+==>Collection: match_performance<==
+Reference Document
+
+{
+    "match_no": 1,
+    "player_id": 1,
+    "runs": 42,
+    "wickets": 0,
+    "catches": 1,
+    "strike_rate": 145.50
+}
+
+Sample Output:
+--------------
+[
+  {
+    player_name: 'Hardik Pandya',
+    country: 'India',
+    role: 'All Rounder',
+    team_id: 2
+  },  --more if any
+]
+
+Query Reference:
+-------------------
+printjson() : JS library function to display the JSON Object data.
+In db.<collection>.find():
+	db -> Refers to the database.
+	<collection> -> Your collection name
+	find() -> Method to write the selection and projection part of the query.
+
+*/
+	
+printjson(
+	db.collection_name.find()
+)
+

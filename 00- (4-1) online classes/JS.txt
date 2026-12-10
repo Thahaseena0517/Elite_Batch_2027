@@ -1,0 +1,62 @@
+js 1
+6th July
+/*
+You are given a paragraph containing words, symbols, email IDs, and dates.
+
+Your task is to count:
+	Number of valid email IDs
+	Number of valid dates in DD-MMM-YY format
+
+A valid date format is: DD-MMM-YY
+
+Example:
+12-Jan-24
+05-Dec-23
+31-Aug-25
+
+Valid month names are:
+Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+
+Input Format:
+-------------
+A single paragraph as input
+The paragraph may contain spaces, punctuation, email IDs, 
+and dates.
+
+Output Format:
+--------------
+Email IDs: <count>
+Valid Dates: <count>
+
+Sample Input 1
+--------------
+Contact us at support@gmail.com or admin@kmit.in before 12-Jan-24. The backup email test@abc is invalid. Meeting is on 05-Dec-23.
+
+Sample Output 1
+---------------
+Email IDs: 2
+Valid Dates: 2
+
+Sample Input 2
+--------------
+Send reports to hr@company.com, manager.office@org.co.in and test@site. Deadlines are 01-Feb-25, 32-Jan-24 and 15-Aug-26.
+
+Sample Output 2
+---------------
+Email IDs: 2
+Valid Dates: 2
+
+*/
+
+const readline = require("readline");
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+rl.question("", function(input) {
+    
+    // Write your code here, use 'input' as you input line. 
+    rl.close();
+});
